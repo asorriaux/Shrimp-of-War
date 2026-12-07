@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Shrimp of War/Shrimp of War.vcxproj" />
+  <Project Path="Shrimp of War/Shrimp of War.vcxproj" Id="429e1ed9-7621-41bf-8b8b-204474ee220e" />
 </Solution>
