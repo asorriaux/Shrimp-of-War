@@ -1,0 +1,27 @@
+#pragma once
+
+#include <string>
+
+// It is a singleton
+// Use something like : UI::getInstance();
+class UI{
+private:
+    UI() {}
+
+    int hp();
+
+    int score;
+
+    std::string level_name;
+
+public:
+    static UI& getInstance();
+
+    void set_hp(int);
+
+    void set_score(int);
+
+    void set_level_name(std::string);
+
+    void draw();
+};

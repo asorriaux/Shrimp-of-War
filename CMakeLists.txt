@@ -3,6 +3,9 @@ project(Shrimp-of-War VERSION 0.1.0 LANGUAGES C CXX)
 
 find_package(SDL3 REQUIRED)
 
-add_executable(Shrimp-of-War "Shrimp of War/Shrimp of War/Shrimp of War.cpp")
+add_executable(Shrimp-of-War "Shrimp of War/Shrimp of War/Shrimp of War.cpp"
+    "Shrimp of War/Shrimp of War/LevelLoader.h"
+    "Shrimp of War/Shrimp of War/UI.h"
+    "Shrimp of War/Shrimp of War/Parallax.h")
 
 target_link_libraries(Shrimp-of-War SDL3::SDL3)
