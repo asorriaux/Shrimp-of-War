@@ -157,6 +157,19 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
   <ItemGroup>
     <ClCompile Include="Shrimp of War.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Alligator_snapping_turtle.hpp" />
+    <ClInclude Include="bullet.hpp" />
+    <ClInclude Include="Enemy.hpp" />
+    <ClInclude Include="Entity.hpp" />
+    <ClInclude Include="Hitbox.hpp" />
+    <ClInclude Include="Jellyfish.hpp" />
+    <ClInclude Include="Mantis_Shrimp.hpp" />
+    <ClInclude Include="Pistol_shrimp.hpp" />
+    <ClInclude Include="Player.hpp" />
+    <ClInclude Include="Spaceship.hpp" />
+    <ClInclude Include="Vector.hpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
