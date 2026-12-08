@@ -2,6 +2,7 @@
 #include "Vector.hpp"
 #include "Hitbox.hpp"
 #include <SDL3_image/SDL_image.h>
+#include "Global_Texture.hpp"
 
 class Entity{
 public: 
@@ -11,13 +12,12 @@ public:
 	
 protected:
 	Vector2 pos;
-	
 	Hitbox hitbox;
 	Vector2 dir;
 	void check_col();
 	virtual void collide();
-	void Get_image();
-	void Set_image();
+	SDL_Texture Get_image();
+	void Set_image(Texture_id id);
 private:
 	SDL_Texture image;
 };
