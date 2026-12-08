@@ -13,7 +13,7 @@ void GameLoop::main_loop()
             case playing:
                 // Update
                 Parallax::getInstance().update();
-                //LevelLoader::getInstance().spawner.update()
+                LevelLoader::getInstance().spawner.update_spawner();
                 for (Entity& entity : Global_Data::getInstance().all_entity)
                 {
                     entity.update();
