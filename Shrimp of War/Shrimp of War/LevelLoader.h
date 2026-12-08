@@ -1,6 +1,28 @@
 #pragma once
 
 #include <vector>
+#include <fstream>
+#include "Entity.hpp"
+
+struct Spawn{
+    Entity entity;
+
+    float time;
+};
+
+class Spawner{
+private :
+
+    std::vector<Spawn> Entity_Pooling;
+
+    float current_time;
+
+public :
+
+    void update_spawner();
+
+    void set_new_pool(std::vector<Spawn>);
+};
 
 // It is a singleton
 // Use something like : LevelLoader::getInstance();
@@ -10,11 +32,7 @@ private:
 
     int current_level();
 
-    //std::vector<Entity> Entity_Pooling;
-
-
-
-
+    std::vector<Spawn> parser(std::ifstream file);
 
 public:
     static LevelLoader& getInstance();
