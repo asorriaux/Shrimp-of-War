@@ -10,6 +10,8 @@ struct Spawn{
     float time;
 };
 
+// It is a singleton
+// Use something like : LevelLoader::getInstance();
 class Spawner{
 private :
 
@@ -36,6 +38,8 @@ private:
 
 public:
     static LevelLoader& getInstance();
+
+    Spawner spawner;
 
     void next_level();
 };
