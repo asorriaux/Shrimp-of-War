@@ -1,14 +1,17 @@
 #pragma once
 
+#include "Vector.hpp"
 #include <SDL3/SDL.h>
 #include <vector>
 
 enum Theme{Seaside, Ocean, Abyss};
 
-struct plan{
+struct Plan{
     SDL_Texture image;
 
-    float Offset = 1.0f;
+    Vector2 Offset = {1.0f, 0.0f};
+
+    Vector2 pos;
 };
 
 // It is a singleton
@@ -19,7 +22,7 @@ private:
 
     float x_pos;
 
-    std::vector<plan> plans;
+    std::vector<Plan> plans;
 
 public:
     static Parallax& getInstance();
