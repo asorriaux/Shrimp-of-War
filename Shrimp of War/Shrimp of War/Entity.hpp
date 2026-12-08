@@ -8,11 +8,16 @@ public:
 	virtual void ready();
 	virtual void update();
 	virtual void draw();
+	
+protected:
 	Vector2 pos;
-	SDL_Texture image;
+	
 	Hitbox hitbox;
 	Vector2 dir;
-protected:
 	void check_col();
 	virtual void collide();
+	void Get_image();
+	void Set_image();
+private:
+	SDL_Texture image;
 };
