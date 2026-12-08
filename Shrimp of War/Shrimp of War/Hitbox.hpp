@@ -2,5 +2,6 @@
 #include "Vector.hpp"
 struct Hitbox
 {
-	Vector2 taille;
+	Vector2 size;
+	Vector2 offset;
 };

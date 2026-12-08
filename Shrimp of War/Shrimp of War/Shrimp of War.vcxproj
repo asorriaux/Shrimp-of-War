@@ -164,6 +164,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClInclude Include="Entity.hpp" />
     <ClInclude Include="GameLoop.h" />
     <ClInclude Include="Global_Data.hpp" />
+    <ClInclude Include="Global_Texture.hpp" />
     <ClInclude Include="Hitbox.hpp" />
     <ClInclude Include="Jellyfish.hpp" />
     <ClInclude Include="LevelLoader.h" />
