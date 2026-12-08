@@ -3,17 +3,23 @@
 
 
 
-
 	void Entity::draw(){}
 
 	void Entity::check_col() 
 	{
 		for (Entity& entity : Global_Data::getInstance().all_entity)
 		{
-			if 
+			if(pos.x < entity.pos.x + entity.hitbox.size.x &&
+				pos.x + hitbox.size.x > entity.pos.x &&
+				pos.y < entity.pos.y + entity.hitbox.size.y &&
+				pos.y + hitbox.size.y > entity.pos.y)
+			{
+				collide(entity);
+			}
 		}
 	}
-	void Set_image(Texture_id id);
-
-	SDL_Texture image;
-
+	void Entity::Set_image(Texture_id id) 
+	{
+		image = Global_Texture::getInstance().Get_texture(id);
+	}
+		
