@@ -3,6 +3,8 @@
 #include <SDL3/SDL.h>
 #include <vector>
 
+enum Theme{Seaside, Ocean, Abyss};
+
 struct plan{
     SDL_Texture image;
 
@@ -22,7 +24,7 @@ private:
 public:
     static Parallax& getInstance();
 
-    void set_hp(int);
+    void set_theme(Theme);
 
     void update();
 
