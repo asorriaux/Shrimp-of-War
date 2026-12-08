@@ -18,6 +18,8 @@ public:
     SDL_Renderer* rendu = nullptr;
 
     std::vector<Entity> all_entity;
-    
+
     GameState current_state;
+
+    int kill_this_round = 0;
 };
