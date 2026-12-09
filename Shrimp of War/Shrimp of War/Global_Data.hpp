@@ -3,6 +3,7 @@
 #include <SDL3_image/SDL_image.h>
 #include <vector>
 #include "Entity.hpp"
+#include "Vector.hpp"
 
 enum GameState{playing, win_screen, game_over_screen, menu_screen, quit};
 
@@ -13,6 +14,8 @@ private:
     Global_Data() {}
 public:
     static Global_Data& getInstance();
+
+    Vector2 screen_size;
 
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;

@@ -107,7 +107,7 @@ std::vector<Spawn> LevelLoader::parser(std::ifstream file)
 
             new_entity -> ready();
 
-            //pistol -> pos = 
+            new_entity -> Set_pos({Global_Data::getInstance().screen_size.y, std::stof(Get_word(line, 3))});
 
             new_spawns.push_back({*new_entity,  std::stof(Get_word(line, 2))});
         }
