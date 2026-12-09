@@ -12,15 +12,18 @@ void Parallax::set_theme(Theme theme)
 
 void Parallax::update()
 {
-    Vector2 screen_size;
+    int w_size_x = 0;
+    int w_size_y = 0;
 
-    SDL_GetWindowSize(Global_Data::getInstance().fenetre, &screen_size.x, &screen_size.y);
+    SDL_GetWindowSize(Global_Data::getInstance().fenetre, &w_size_x, &w_size_y);
+
+    Vector2 w_size = {(float)w_size_x, (float)w_size_y};
 
     for (Plan& plan : plans)
     {
         plan.pos = plan.pos + plan.Offset;
 
-        if (plan.pos > screen_x)
+        if (plan.pos > w_size )
     }
 }
 
