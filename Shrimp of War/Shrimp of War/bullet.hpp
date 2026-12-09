@@ -1,6 +1,7 @@
 #pragma once
 #include "Entity.hpp"
 #include "Spaceship.hpp"
+#include <algorithm>
 class Bullet : public Entity
 {
 public:
