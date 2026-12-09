@@ -1,10 +1,20 @@
 #include "Spaceship.hpp"
 
-
-void Spaceship::die()
+void Spaceship::take_damage(int damage)
 {
-	Global_Data::getInstance().all_entity.erase(std::remove(Global_Data::getInstance().all_entity.begin(), Global_Data::getInstance().all_entity.end(), this), Global_Data::getInstance().all_entity.end());
+	if (damage <= 0)return;
+	
+	hp -= damage;
+	
+	if (hp <= 0) 
+	{
+		hp = 0;
+		die();
+	}
 }
+
+
+
 
 void Spaceship::move()
 {
@@ -15,11 +25,17 @@ void Spaceship::move()
 
 	Vector2 w_size = { (float)w_size_x, (float)w_size_y };
 	Vector2 screen_limit = { 0,0 };
-	if (screen_limit < pos && pos < w_size)
+	if (is_screen_border(pos = pos + (get_dir() * speed)))
 	{
-		pos = pos + (dir * speed);
+		pos = pos + (get_dir() * speed);
 	}
-	else
-		die();
+		
 }
 
+
+void Spaceship::update() 
+{
+	move();
+	check_col();
+	action();
+}

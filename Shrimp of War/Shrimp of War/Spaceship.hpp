@@ -5,11 +5,12 @@ class Spaceship : public Entity
 public:
 	void update() override;
 	void move();
-	void shoot();
+	virtual void shoot();
 	void take_damage(int damage) override ;
-	virtual void get_dir();
+	virtual Vector2 get_dir();
 	virtual void action();
 	virtual void die();
+	virtual bool is_screen_border(Vector2 pos);
 protected:
 	int hp;
 	float speed;
