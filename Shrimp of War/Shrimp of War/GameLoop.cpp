@@ -29,14 +29,50 @@ void GameLoop::main_loop()
             case menu_screen:
                 // Update (Input)
                 // Draw
+                    SDL_Event event;
+                    while (SDL_PollEvent(&event)) {
+                        switch (event.type == SDL_EVENT_KEY_DOWN) {
+                        case SDL_SCANCODE_SPACE:
+                            Global_Data::getInstance().current_state = playing;
+                            break;
+                        case SDL_SCANCODE_ESCAPE:
+                            Global_Data::getInstance().current_state = quit;
+                            break;
+                        }
+
+                    }
                 break;
             case game_over_screen:
                 // Update (Input)
                 // Draw
+                SDL_Event event;
+                while (SDL_PollEvent(&event)) {
+                    switch (event.type == SDL_EVENT_KEY_DOWN) {
+                    case SDL_SCANCODE_SPACE:
+                        Global_Data::getInstance().current_state = playing;
+                        break;
+                    case SDL_SCANCODE_ESCAPE:
+                        Global_Data::getInstance().current_state = quit;
+                        break;
+                    }
+
+                }
                 break;
             case win_screen:
                 // Update (Input)
                 // Draw
+                SDL_Event event;
+                while (SDL_PollEvent(&event)) {
+                    switch (event.type == SDL_EVENT_KEY_DOWN) {
+                    case SDL_SCANCODE_SPACE:
+                        Global_Data::getInstance().current_state = playing;
+                        break;
+                    case SDL_SCANCODE_ESCAPE:
+                        Global_Data::getInstance().current_state = quit;
+                        break;
+                    }
+
+                }
                 break;
             case quit:
                 return;
