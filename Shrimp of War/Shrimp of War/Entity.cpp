@@ -9,7 +9,8 @@
 	{
 		for (Entity& entity : Global_Data::getInstance().all_entity)
 		{
-			if(pos.x < entity.pos.x + entity.hitbox.size.x &&
+			if( &entity != this &&
+				pos.x < entity.pos.x + entity.hitbox.size.x &&
 				pos.x + hitbox.size.x > entity.pos.x &&
 				pos.y < entity.pos.y + entity.hitbox.size.y &&
 				pos.y + hitbox.size.y > entity.pos.y)

@@ -10,7 +10,8 @@ public:
 	virtual void ready();
 	virtual void update();
 	virtual void draw();
-	
+	virtual void take_damage();
+
 protected:
 	Vector2 pos;
 	Hitbox hitbox;
