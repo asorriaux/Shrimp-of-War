@@ -10,6 +10,7 @@ public :
 	void action() override;
 	void die() override;
 	void shoot() override;
+	bool is_screen_border(Vector2 pos) override;
 protected :
 	SDL_Texture image;
 	Hitbox hitbox;
