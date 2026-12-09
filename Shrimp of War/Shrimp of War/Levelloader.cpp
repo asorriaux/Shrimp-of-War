@@ -1,6 +1,13 @@
 #include "LevelLoader.h"
 
 #include "Global_Data.hpp"
+#include "Parallax.h"
+#include "UI.h"
+#include "Pistol_shrimp.hpp"
+#include "Alligator_snapping_turtle.hpp"
+#include "Jellyfish.hpp"
+#include "Mantis_Shrimp.hpp"
+
 #include <vector>
 #include <algorithm>
 
@@ -16,6 +23,8 @@ void Spawner::update_spawner()
         {
             Global_Data::getInstance().all_entity.push_back(spawn.entity);
 
+            spawn.entity.ready();
+
             Entity_Pooling.erase(std::remove(Entity_Pooling.begin(), Entity_Pooling.end(), spawn), Entity_Pooling.end());
         }
     }
@@ -28,9 +37,84 @@ void Spawner::set_new_pool(std::vector<Spawn> new_pool)
     current_time = 0;
 }
 
+// Simply genious
+std::string Get_word(std::string phrase, int position){
+    std::string word;
+
+    int word_number = 1;
+
+    for (int i = 0; i < size(phrase); i++){
+        if (phrase[i] == ' '){
+            if (position == word_number){
+                return word;
+            }
+            else {
+                word = "";
+                word_number ++;
+            }
+        }
+        else {
+            word += phrase[i];
+        }
+    }
+    
+    return word;
+}
+
+// Biggest brain on earth
 std::vector<Spawn> LevelLoader::parser(std::ifstream file)
 {
+    std::vector<Spawn> new_spawns;
 
+    std::string line;
+
+    std::string type;
+
+    while (getline(file, line)) {
+
+        type = Get_word(line, 1);
+
+        if (type == "Parallax"){
+
+            std::string theme = Get_word(line, 2);
+
+            if (theme == "Seaside")
+            {
+                Parallax::getInstance().set_theme(Seaside);
+            }
+            else if (theme == "Ocean")
+            {
+                Parallax::getInstance().set_theme(Ocean);
+            }
+            else if (theme == "Abyss")
+            {
+                Parallax::getInstance().set_theme(Abyss);
+            }
+        }
+
+        else if (type == "Name"){
+            UI::getInstance().set_level_name(line);
+        }
+
+        else if (type == "Pistol" || type == "Jelly" || type == "Turtle" || type == "Boss")
+        {
+            Entity* new_entity;
+                
+            if (type == "Pistol") new_entity = new Pistol_Shrimp;
+            else if (type == "Jelly") new_entity = new Jellyfish;
+            else if (type == "Turtle") new_entity = new Alligator_snaping_turtle;
+            else if (type == "Boss") new_entity = new Mantis_shrimp;
+
+            new_entity -> ready();
+
+            //pistol -> pos = 
+
+            new_spawns.push_back({*new_entity,  std::stof(Get_word(line, 2))});
+        }
+        
+    }
+
+    file.close();
 }
 
 void LevelLoader::next_level()
