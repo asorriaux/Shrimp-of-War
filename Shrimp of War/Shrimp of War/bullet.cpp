@@ -16,7 +16,7 @@ void Bullet::move()
 	Vector2 screen_limit = { 0,0 };
 	if (screen_limit < pos && pos < w_size)
 	{
-		pos = pos + dir;
+		pos = pos + (dir * speed);
 	}
 	else
 	die();
@@ -27,4 +27,10 @@ void Bullet::collide(Entity entity)
 {
 		entity.take_damage(damage);
 		die();
+}
+
+void Bullet::update()
+{
+	move();
+	check_col();
 }
