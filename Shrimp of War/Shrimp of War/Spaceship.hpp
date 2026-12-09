@@ -6,7 +6,6 @@ public:
 	void update() override;
 	void move();
 	void shoot();
-	void take_damage();
 	virtual void get_dir();
 	virtual void action();
 	virtual void die();
