@@ -5,7 +5,7 @@
 #include "Entity.hpp"
 #include <string>
 
-enum Texture_id { playing, win_screen, game_over_screen, menu_screen, quit };
+enum Texture_id { image_test };
 
 // It is a singleton
 // Use something like : UI::getInstance();
