@@ -1,6 +1,7 @@
 #include "LevelLoader.h"
 
 #include "Global_Data.hpp"
+#include "Global_Texture.hpp"
 #include "Parallax.h"
 #include "UI.h"
 #include "Pistol_shrimp.hpp"
@@ -8,6 +9,7 @@
 #include "Jellyfish.hpp"
 #include "Mantis_Shrimp.hpp"
 
+#include <fstream>
 #include <vector>
 #include <algorithm>
 
@@ -30,11 +32,23 @@ void Spawner::update_spawner()
     }
 }
 
+void Spawner::enemie_died()
+{
+    kill_this_round += 1;
+
+    if (kill_this_round >= enemies_this_round)
+    {
+        LevelLoader::getInstance().next_level();
+    }
+}
+
 void Spawner::set_new_pool(std::vector<Spawn> new_pool)
 {
     Entity_Pooling = new_pool;
 
     current_time = 0;
+
+    kill_this_round = new_pool.size();
 }
 
 // Simply genious
@@ -119,5 +133,14 @@ std::vector<Spawn> LevelLoader::parser(std::ifstream file)
 
 void LevelLoader::next_level()
 {
+    current_level += 1;
 
+    if (current_level >= levels_path.size()) 
+    {
+        Global_Data::getInstance().current_state = win_screen;
+    }
+    else 
+    {
+        spawner.set_new_pool(parser(std::ifstream("test.txt")));
+    }
 }

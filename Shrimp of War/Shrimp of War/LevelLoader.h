@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include <vector>
 #include <fstream>
 #include "Entity.hpp"
@@ -19,9 +20,15 @@ private :
 
     float current_time;
 
+    int kill_this_round = 0;
+
+    int enemies_this_round = 0;
+
 public :
 
     void update_spawner();
+
+    void enemie_died();
 
     void set_new_pool(std::vector<Spawn>);
 };
@@ -32,9 +39,15 @@ class LevelLoader{
 private:
     LevelLoader() {}
 
-    int current_level();
+    int current_level;
 
     std::vector<Spawn> parser(std::ifstream file);
+
+    std::vector<std::string> levels_path = {
+        "Level1",
+        "Level2",
+        "Boss"
+    };
 
 public:
     static LevelLoader& getInstance();
