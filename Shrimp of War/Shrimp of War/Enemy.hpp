@@ -4,8 +4,8 @@
 class Enemy : public Spaceship
 {
 public :
-	void get_dir() override;
-	void collide() override;
+	Vector2 get_dir() override;
+	void collide(Entity entity) override;
 	void action() override;
 	void die() override;
 };
