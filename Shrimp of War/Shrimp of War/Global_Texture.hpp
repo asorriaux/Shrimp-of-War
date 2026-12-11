@@ -4,8 +4,6 @@
 #include <vector>
 #include <string>
 
-enum Texture_id { test };
-
 // It is a singleton
 // Use something like : UI::getInstance();
 class Global_Texture {
