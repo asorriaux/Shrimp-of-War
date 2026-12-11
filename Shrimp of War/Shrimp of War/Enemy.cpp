@@ -1,5 +1,5 @@
 #include "Enemy.hpp"
-
+#include "LevelLoader.h"
 
 
 Vector2 Enemy::get_dir() 
@@ -15,5 +15,5 @@ void Enemy::collide(Entity entity)
 void Enemy::die()
 {
 	Global_Data::getInstance().all_entity.erase(std::remove(Global_Data::getInstance().all_entity.begin(), Global_Data::getInstance().all_entity.end(), this), Global_Data::getInstance().all_entity.end());
-
+	LevelLoader::getInstance()..enemie_died()
 }
