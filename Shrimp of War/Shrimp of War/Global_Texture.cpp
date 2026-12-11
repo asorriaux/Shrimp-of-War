@@ -9,6 +9,14 @@ void Global_Texture::Load_Texture()
     }
 }
 
+void Global_Texture::Clear_Texture()
+{
+    for (SDL_Texture& texture : all_texture) 
+    {
+        SDL_DestroyTexture(&texture);
+    }
+}
+
 SDL_Texture Global_Texture::Get_texture(Texture_id id)
 {
     return all_texture[id];

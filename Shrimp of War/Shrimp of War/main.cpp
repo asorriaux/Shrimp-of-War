@@ -1,29 +1,39 @@
-#include <iostream>
 #include "GameLoop.h"
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 #include "Global_Data.hpp"
+#include "Global_Texture.hpp"
 
-
+const int w_size_x = 1280;
+const int w_size_y = 720;
 
 void Setup_SDL()
 {
-    SDL_CreateWindowAndRenderer("Shrimp o' War", 800, 670, 0, &Global_Data::getInstance().fenetre, &Global_Data::getInstance().rendu);
+    Global_Data::getInstance().w_size = {w_size_x, w_size_y};
+
+    SDL_CreateWindowAndRenderer("Shrimp o' War", w_size_x, w_size_y, 0, &Global_Data::getInstance().fenetre, &Global_Data::getInstance().rendu);
+    
+    Global_Texture::getInstance().Load_Texture();
 }
+
 void Close_SDL()
 {
     SDL_DestroyRenderer(Global_Data::getInstance().rendu);
     SDL_DestroyWindow(Global_Data::getInstance().fenetre);
+
+    Global_Texture::getInstance().Clear_Texture();
+    
     SDL_Quit();
 }
-
-
 
 int main()
 {
     Setup_SDL();
-    GameLoop::getInstance();
+
+    GameLoop::getInstance().main_loop();
+
     Close_SDL();
+    
     return 0;
 }
 

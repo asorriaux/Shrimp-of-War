@@ -7,6 +7,14 @@ private:
 
     GameLoop() {}
 
+    void playing_loop();
+
+    void menu_loop();
+
+    void game_over_loop();
+
+    void win_loop();
+
 public:
     static GameLoop& getInstance();
 
