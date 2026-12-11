@@ -7,6 +7,12 @@
 
 void GameLoop::playing_loop()
 {
+    // Calculate delta time && Screen size
+    int w_size_x = 0;
+    int w_size_y = 0;
+    SDL_GetWindowSize(Global_Data::getInstance().fenetre, &w_size_x, &w_size_y);
+    Global_Data::getInstance().w_size = {(float)w_size_x, (float)w_size_y};
+
     // Update
     Parallax::getInstance().update();
     LevelLoader::getInstance().spawner.update_spawner();
@@ -35,10 +41,10 @@ void GameLoop::menu_loop()
             switch (event.type) 
             {
                 case SDL_SCANCODE_SPACE:
-                    Global_Data::getInstance().current_state = playing;
+                    Global_Data::getInstance().current_state = Global_Data::playing;
                     break;
                 case SDL_SCANCODE_ESCAPE:
-                    Global_Data::getInstance().current_state = quit;
+                    Global_Data::getInstance().current_state = Global_Data::quit;
                     break;
             }
         }
@@ -57,10 +63,10 @@ void GameLoop::game_over_loop()
             switch (event.type) 
             {
                 case SDL_SCANCODE_SPACE:
-                    Global_Data::getInstance().current_state = playing;
+                    Global_Data::getInstance().current_state = Global_Data::playing;
                     break;
                 case SDL_SCANCODE_ESCAPE:
-                    Global_Data::getInstance().current_state = quit;
+                    Global_Data::getInstance().current_state = Global_Data::quit;
                     break;
             }
         }
@@ -80,10 +86,10 @@ void GameLoop::win_loop()
             switch (event.type) 
             {
                 case SDL_SCANCODE_SPACE:
-                    Global_Data::getInstance().current_state = playing;
+                    Global_Data::getInstance().current_state = Global_Data::playing;
                     break;
                 case SDL_SCANCODE_ESCAPE:
-                    Global_Data::getInstance().current_state = quit;
+                    Global_Data::getInstance().current_state = Global_Data::quit;
                     break;
             }
         }
@@ -92,23 +98,23 @@ void GameLoop::win_loop()
 
 void GameLoop::main_loop()
 {
-    while (Global_Data::getInstance().current_state != quit) 
+    while (Global_Data::getInstance().current_state != Global_Data::quit) 
     {
         switch (Global_Data::getInstance().current_state) 
         {
-            case playing:
+            case Global_Data::playing:
                 playing_loop();
                 break;
-            case menu_screen:
+            case Global_Data::menu_screen:
                 menu_loop();
                 break;
-            case game_over_screen:
+            case Global_Data::game_over_screen:
                 game_over_loop();
                 break;
-            case win_screen:
+            case Global_Data::win_screen:
                 win_loop();
                 break;
-            case quit:
+            case Global_Data::quit:
                 return;
         }
     }
