@@ -3,8 +3,7 @@
 #include <SDL3_image/SDL_image.h>
 #include <vector>
 #include "Entity.hpp"
-
-enum GameState{playing, win_screen, game_over_screen, menu_screen, quit};
+#include "Vector.hpp"
 
 // It is a singleton
 // Use something like : UI::getInstance();
@@ -12,7 +11,12 @@ class Global_Data {
 private:
     Global_Data() {}
 public:
+
+    enum GameState{playing, win_screen, game_over_screen, menu_screen, quit};
+
     static Global_Data& getInstance();
+
+    Vector2 w_size;
 
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
