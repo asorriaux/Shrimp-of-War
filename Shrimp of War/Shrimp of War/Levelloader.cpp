@@ -116,21 +116,22 @@ std::vector<Spawn*> LevelLoader::parser(std::ifstream file)
 
         else if (type == "Pistol" || type == "Jelly" || type == "Turtle" || type == "Boss")
         {
-            Spawn* new_spawn=new Spawn;
-            Entity* new_entity=new Entity;
+            Spawn* new_spawn = new Spawn;
+            Entity* new_entity;
 
-                
+            
             if (type == "Pistol") new_entity = new Pistol_Shrimp;
             else if (type == "Jelly") new_entity = new Jellyfish;
             else if (type == "Turtle") new_entity = new Alligator_snaping_turtle;
             else if (type == "Boss") new_entity = new Mantis_shrimp;
+            else new_entity = new Pistol_Shrimp;
 
             new_entity -> ready();
 
             new_entity -> Set_pos({Global_Data::getInstance().w_size.y, std::stof(Get_word(line, 3))});
 
             new_spawn->entity = new_entity;
-                new_spawn->time=    std::stof(Get_word(line, 2)) ;
+            new_spawn->time = std::stof(Get_word(line, 2)) ;
             new_spawns.push_back(new_spawn);
         }
         
