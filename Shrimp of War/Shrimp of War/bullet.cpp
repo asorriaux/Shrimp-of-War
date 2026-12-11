@@ -3,7 +3,7 @@
 
 void Bullet::die() 
 {
-	Global_Data::getInstance().all_entity.erase(std::remove(Global_Data::getInstance().all_entity.begin(), Global_Data::getInstance().all_entity.end(), this), Global_Data::getInstance().all_entity.end());
+	std::erase(Global_Data::getInstance().all_entity, this);
 }
 
 void Bullet::move()

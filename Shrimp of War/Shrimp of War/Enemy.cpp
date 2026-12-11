@@ -13,7 +13,8 @@ void Enemy::collide(Entity* entity)
 
 void Enemy::die()
 {
-	Global_Data::getInstance().all_entity.erase(std::remove(Global_Data::getInstance().all_entity.begin(), Global_Data::getInstance().all_entity.end(), this), Global_Data::getInstance().all_entity.end());
+	std::vector<Entity*> entity_coll = Global_Data::getInstance().all_entity;
+	std::erase(entity_coll, this);
 	LevelLoader::getInstance().spawner.enemie_died();
 	UI::getInstance().add_score(enemy_score);
 }
