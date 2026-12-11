@@ -16,7 +16,7 @@ void Parallax::set_theme(Theme theme)
         {
             // Test creation Plan
             Plan test;
-            test.image = Global_Texture::getInstance().Get_texture(image_test);
+            test.image = Global_Texture::getInstance().Get_texture(Global_Texture::bubbles);
             test.Offset = {0, 1};
             test.pos = {0, 0};
             plans.push_back(test);
