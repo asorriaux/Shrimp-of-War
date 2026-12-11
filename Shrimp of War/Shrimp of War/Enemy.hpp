@@ -1,4 +1,5 @@
 #pragma once
+
 #include "Spaceship.hpp"
 
 class Enemy : public Spaceship
