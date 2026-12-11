@@ -16,6 +16,8 @@ public:
 
     static Global_Data& getInstance();
 
+    Vector2 w_size;
+
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
 
