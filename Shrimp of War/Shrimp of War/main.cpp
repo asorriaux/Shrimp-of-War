@@ -9,6 +9,7 @@
 void Setup_SDL()
 {
     SDL_CreateWindowAndRenderer("Shrimp o' War", 800, 670, 0, &Global_Data::getInstance().fenetre, &Global_Data::getInstance().rendu);
+    
     Global_Texture::getInstance().Load_Texture();
 }
 
@@ -16,14 +17,20 @@ void Close_SDL()
 {
     SDL_DestroyRenderer(Global_Data::getInstance().rendu);
     SDL_DestroyWindow(Global_Data::getInstance().fenetre);
+
+    Global_Texture::getInstance().Clear_Texture();
+    
     SDL_Quit();
 }
 
 int main()
 {
     Setup_SDL();
+
     GameLoop::getInstance().main_loop();
+
     Close_SDL();
+    
     return 0;
 }
 
