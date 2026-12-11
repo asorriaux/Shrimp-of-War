@@ -36,7 +36,7 @@ void Entity::check_col()
 	}
 }
 
-void Entity::Set_image(Texture_id id) 
+void Entity::Set_image(Global_Texture::Texture_id id) 
 {
 	image = Global_Texture::getInstance().Get_texture(id);
 }

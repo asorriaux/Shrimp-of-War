@@ -47,6 +47,6 @@ public:
 
     void Clear_Texture();
 
-    SDL_Texture Get_texture(Texture_id id);
+    SDL_Texture Get_texture(Global_Texture::Texture_id id);
 
 };
