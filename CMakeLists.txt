@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.10.0)
 project(Shrimp-of-War VERSION 0.1.0 LANGUAGES C CXX)
 
 find_package(SDL3 REQUIRED)
+
+find_package(SDL3_image REQUIRED)
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(Shrimp-of-War 
@@ -37,6 +40,6 @@ add_executable(Shrimp-of-War
     "Shrimp of War/Shrimp of War/Vector.hpp"
     )
 
-target_link_libraries(Shrimp-of-War SDL3::SDL3)
+target_link_libraries(Shrimp-of-War PRIVATE SDL3_image::SDL3_image SDL3::SDL3)
 
 set(CMAKE_CXX_FLAGS "-std=c++20")
