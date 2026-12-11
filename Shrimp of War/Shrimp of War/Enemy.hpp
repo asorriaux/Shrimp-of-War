@@ -8,4 +8,6 @@ public :
 	void collide(Entity entity) override;
 	void action() override;
 	void die() override;
+protected:
+	int damage;
 };
