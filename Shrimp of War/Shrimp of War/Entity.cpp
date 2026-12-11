@@ -11,9 +11,14 @@ void Entity::Set_pos(Vector2 pos_)
 	pos = pos_;
 }
 
+void Entity::Set_dir(Vector2 dir_)
+{
+	dir = dir_;
+}
+
 void Entity::draw()
 {
-	
+
 }
 
 void Entity::check_col() 

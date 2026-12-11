@@ -20,7 +20,7 @@ protected:
 	virtual void collide(Entity entity);
 
 	SDL_Texture Get_image();
-	
+
 	void Set_image(Texture_id id);
 
 public: 
@@ -33,6 +33,8 @@ public:
 	virtual void take_damage(int damage);
 
 	void Set_pos(Vector2 pos_);
+
+	void Set_dir(Vector2 dir_);
 
 	Vector2 Get_pos();
 
