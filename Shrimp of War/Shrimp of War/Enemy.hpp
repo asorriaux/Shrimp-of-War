@@ -5,7 +5,7 @@ class Enemy : public Spaceship
 {
 public :
 	Vector2 get_dir() override;
-	void collide(Entity entity) override;
+	void collide(Entity* entity) override;
 	void action() override;
 	void die() override;
 	bool is_screen_border(Vector2 pos) override;

@@ -8,9 +8,9 @@ Vector2 Enemy::get_dir()
 	return dir;
 }
 
-void Enemy::collide(Entity entity) 
+void Enemy::collide(Entity* entity) 
 {
-	entity.take_damage(damage);
+	entity->take_damage(damage);
 }
 
 void Enemy::die()

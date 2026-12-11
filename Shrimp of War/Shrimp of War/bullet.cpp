@@ -17,9 +17,9 @@ void Bullet::move()
 }
 
 
-void Bullet::collide(Entity entity) 
+void Bullet::collide(Entity* entity) 
 {
-		entity.take_damage(damage);
+		entity->take_damage(damage);
 		die();
 }
 

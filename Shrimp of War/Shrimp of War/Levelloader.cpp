@@ -17,15 +17,15 @@ void Spawner::update_spawner()
 {
     current_time += 1;
 
-    std::vector<Spawn> temp_entity = Entity_Pooling;
+    std::vector<Spawn*> temp_entity = Entity_Pooling;
 
-    for (Spawn spawn : temp_entity) 
+    for (Spawn* spawn : temp_entity) 
     {
-        if (spawn.time <= current_time)
+        if (spawn->time <= current_time)
         {
-            Global_Data::getInstance().all_entity.push_back(spawn.entity);
+            Global_Data::getInstance().all_entity.push_back(spawn->entity);
 
-            spawn.entity.ready();
+            spawn->entity->ready();
 
             Entity_Pooling.erase(std::remove(Entity_Pooling.begin(), Entity_Pooling.end(), spawn), Entity_Pooling.end());
         }
@@ -42,7 +42,7 @@ void Spawner::enemie_died()
     }
 }
 
-void Spawner::set_new_pool(std::vector<Spawn> new_pool)
+void Spawner::set_new_pool(std::vector<Spawn*> new_pool)
 {
     Entity_Pooling = new_pool;
 
@@ -76,9 +76,9 @@ std::string Get_word(std::string phrase, int position){
 }
 
 // Biggest brain on earth
-std::vector<Spawn> LevelLoader::parser(std::ifstream file)
+std::vector<Spawn*> LevelLoader::parser(std::ifstream file)
 {
-    std::vector<Spawn> new_spawns;
+    std::vector<Spawn*> new_spawns;
 
     std::string line;
 
@@ -112,7 +112,9 @@ std::vector<Spawn> LevelLoader::parser(std::ifstream file)
 
         else if (type == "Pistol" || type == "Jelly" || type == "Turtle" || type == "Boss")
         {
-            Entity* new_entity;
+            Spawn* new_spawn=new Spawn;
+            Entity* new_entity=new Entity;
+
                 
             if (type == "Pistol") new_entity = new Pistol_Shrimp;
             else if (type == "Jelly") new_entity = new Jellyfish;
@@ -123,12 +125,15 @@ std::vector<Spawn> LevelLoader::parser(std::ifstream file)
 
             new_entity -> Set_pos({Global_Data::getInstance().w_size.y, std::stof(Get_word(line, 3))});
 
-            new_spawns.push_back({*new_entity,  std::stof(Get_word(line, 2))});
+            new_spawn->entity = new_entity;
+                new_spawn->time=    std::stof(Get_word(line, 2)) ;
+            new_spawns.push_back(new_spawn);
         }
         
     }
 
     file.close();
+    return new_spawns;
 }
 
 void LevelLoader::next_level()

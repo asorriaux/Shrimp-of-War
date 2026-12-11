@@ -21,7 +21,7 @@ public:
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
 
-    std::vector<Entity> all_entity;
+    std::vector<Entity*> all_entity;
 
     GameState current_state;
 };

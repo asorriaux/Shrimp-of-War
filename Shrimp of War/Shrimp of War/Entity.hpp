@@ -17,7 +17,7 @@ protected:
 
 	void check_col();
 
-	virtual void collide(Entity entity);
+	virtual void collide(Entity* entity);
 
 	SDL_Texture Get_image();
 
@@ -38,4 +38,6 @@ public:
 
 	Vector2 Get_pos();
 
+
 };
+bool operator ==(Entity a, Entity b);

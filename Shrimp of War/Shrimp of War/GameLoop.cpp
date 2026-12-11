@@ -16,16 +16,16 @@ void GameLoop::playing_loop()
     // Update
     Parallax::getInstance().update();
     LevelLoader::getInstance().spawner.update_spawner();
-    for (Entity& entity : Global_Data::getInstance().all_entity)
+    for (Entity* entity : Global_Data::getInstance().all_entity)
     {
-        entity.update();
+        entity->update();
     }
 
     // Draw
     Parallax::getInstance().draw();
-    for (Entity& entity : Global_Data::getInstance().all_entity)
+    for (Entity* entity : Global_Data::getInstance().all_entity)
     {
-        entity.draw();
+        entity->draw();
     }
     UI::getInstance().draw();
 }

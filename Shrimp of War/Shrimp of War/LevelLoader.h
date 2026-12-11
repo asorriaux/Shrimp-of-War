@@ -6,7 +6,7 @@
 #include "Entity.hpp"
 
 struct Spawn{
-    Entity entity;
+    Entity* entity;
 
     float time;
 };
@@ -16,7 +16,7 @@ struct Spawn{
 class Spawner{
 private :
 
-    std::vector<Spawn> Entity_Pooling;
+    std::vector<Spawn*> Entity_Pooling;
 
     float current_time;
 
@@ -30,7 +30,7 @@ public :
 
     void enemie_died();
 
-    void set_new_pool(std::vector<Spawn>);
+    void set_new_pool(std::vector<Spawn*>);
 };
 
 // It is a singleton
@@ -41,7 +41,7 @@ private:
 
     int current_level;
 
-    std::vector<Spawn> parser(std::ifstream file);
+    std::vector<Spawn*> parser(std::ifstream file);
 
     std::vector<std::string> levels_path = {
         "Level1",

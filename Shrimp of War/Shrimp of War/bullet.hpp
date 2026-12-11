@@ -6,7 +6,7 @@ class Bullet : public Entity
 {
 public:
 	void update() override;
-	void collide(Entity entity) override;
+	void collide(Entity* entity) override;
 	void move();
 	void die();
 protected :

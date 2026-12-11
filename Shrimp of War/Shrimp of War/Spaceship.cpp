@@ -1,4 +1,6 @@
 #include "Spaceship.hpp"
+#include "Global_Data.hpp"
+
 
 void Spaceship::take_damage(int damage)
 {
