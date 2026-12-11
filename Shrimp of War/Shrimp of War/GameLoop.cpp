@@ -3,6 +3,7 @@
 #include "LevelLoader.h"
 #include "UI.h"
 #include "Parallax.h"
+#include <SDL3/SDL_events.h>
 
 void GameLoop::playing_loop()
 {
@@ -29,14 +30,17 @@ void GameLoop::menu_loop()
     SDL_Event event;
     while (SDL_PollEvent(&event)) 
     {
-        switch (event.type == SDL_EVENT_KEY_DOWN) 
+        if (event.type == SDL_EVENT_KEY_DOWN) 
         {
-        case SDL_SCANCODE_SPACE:
-            Global_Data::getInstance().current_state = playing;
+            switch (event.type) 
+                {
+            case SDL_SCANCODE_SPACE:
+                Global_Data::getInstance().current_state = playing;
+                break;
+            case SDL_SCANCODE_ESCAPE:
+                Global_Data::getInstance().current_state = quit;
             break;
-        case SDL_SCANCODE_ESCAPE:
-            Global_Data::getInstance().current_state = quit;
-            break;
+            }
         }
     }
     // Draw
