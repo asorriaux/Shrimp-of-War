@@ -1,4 +1,5 @@
 #include "bullet.hpp"
+#include "Global_Data.hpp"
 
 
 void Bullet::die() 
@@ -8,19 +9,23 @@ void Bullet::die()
 
 void Bullet::move()
 {
-	if ( (0 < pos.x+hitbox.size.x && pos.y+hitbox.size.y > 0) && pos <=Global_Data::getInstance().w_size)
+	if ( pos + hitbox.size > 0 && pos < 
+		&& 0 < pos.x + hitbox.size.x 
+		|| pos.y + hitbox.size.y > 0 
+		|| pos <= Global_Data::getInstance().w_size)
 	{
 		pos = pos + (dir * speed);
 	}
 	else
-	die();	
+	{
+		die();
+	}
 }
-
 
 void Bullet::collide(Entity* entity) 
 {
-		entity->take_damage(damage);
-		die();
+	entity->take_damage(damage);
+	die();
 }
 
 void Bullet::update()
