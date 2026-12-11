@@ -16,14 +16,10 @@ public:
 
     static Global_Data& getInstance();
 
-    Vector2 w_size;
-
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
 
     std::vector<Entity> all_entity;
 
     GameState current_state;
-
-    int kill_this_round = 0;
 };
