@@ -1,4 +1,5 @@
 #include "bullet.hpp"
+#include "Global_Data.hpp"
 
 void Bullet::die() 
 {
@@ -7,19 +8,12 @@ void Bullet::die()
 
 void Bullet::move()
 {
-	int w_size_x = 0;
-	int w_size_y = 0;
-
-	SDL_GetWindowSize(Global_Data::getInstance().fenetre, &w_size_x, &w_size_y);
-
-	Vector2 w_size = { (float)w_size_x, (float)w_size_y };
-	Vector2 screen_limit = { 0,0 };
-	if (screen_limit < pos && pos < w_size)
+	if ( (0 < pos.x+hitbox.size.x && pos.y+hitbox.size.y > 0) && pos <=Global_Data::getInstance().w_size)
 	{
 		pos = pos + (dir * speed);
 	}
 	else
-	die();
+	die();	
 }
 
 
