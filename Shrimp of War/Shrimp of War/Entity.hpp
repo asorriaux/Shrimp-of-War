@@ -18,20 +18,20 @@ protected:
 
 	void check_col();
 
-	virtual void collide(Entity* entity);
+	virtual void collide(Entity* entity) {}
 
 	SDL_Texture Get_image();
 
 	void Set_image(Global_Texture::Texture_id id);
 
 public: 
-	virtual void ready();
+	virtual void ready() {}
 
-	virtual void update();
+	virtual void update() {}
 
 	virtual void draw();
 
-	virtual void take_damage(int damage);
+	virtual void take_damage(int damage) {}
 
 	void Set_pos(Vector2 pos_);
 
@@ -41,4 +41,5 @@ public:
 
 
 };
+
 bool operator ==(Entity a, Entity b);
