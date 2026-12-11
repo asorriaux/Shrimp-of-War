@@ -21,7 +21,7 @@ protected:
 
 	SDL_Texture Get_image();
 
-	void Set_image(Texture_id id);
+	void Set_image(Global_Texture::Texture_id id);
 
 public: 
 	virtual void ready();
