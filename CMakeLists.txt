@@ -5,11 +5,37 @@ find_package(SDL3 REQUIRED)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(Shrimp-of-War 
-    "Shrimp of War/Shrimp of War/main.cpp"
+    "Shrimp of War/Shrimp of War/Alligator_snapping_turtle.hpp"
+    "Shrimp of War/Shrimp of War/bullet.hpp"
+    "Shrimp of War/Shrimp of War/bullet.cpp"
+    "Shrimp of War/Shrimp of War/Enemy.hpp"
+    "Shrimp of War/Shrimp of War/Enemy.cpp"
+    "Shrimp of War/Shrimp of War/Entity.hpp"
+    "Shrimp of War/Shrimp of War/Entity.cpp"
+    "Shrimp of War/Shrimp of War/GameLoop.h"
+    "Shrimp of War/Shrimp of War/GameLoop.cpp"
+    "Shrimp of War/Shrimp of War/Global_Data.cpp"
+    "Shrimp of War/Shrimp of War/Global_Data.hpp"
+    "Shrimp of War/Shrimp of War/Global_Texture.cpp"
+    "Shrimp of War/Shrimp of War/Global_Texture.hpp"
+    "Shrimp of War/Shrimp of War/Hitbox.hpp"
+    "Shrimp of War/Shrimp of War/Jellyfish.hpp"
+    "Shrimp of War/Shrimp of War/Levelloader.cpp"
     "Shrimp of War/Shrimp of War/LevelLoader.h"
-    "Shrimp of War/Shrimp of War/UI.h"
+    "Shrimp of War/Shrimp of War/main.cpp"
+    "Shrimp of War/Shrimp of War/Mantis_Shrimp.hpp"
+    "Shrimp of War/Shrimp of War/Parallax.cpp"
     "Shrimp of War/Shrimp of War/Parallax.h"
-    "Shrimp of War/Shrimp of War/Levelloader.cpp")
+    "Shrimp of War/Shrimp of War/Pistol_shrimp.hpp"
+    "Shrimp of War/Shrimp of War/Player.cpp"
+    "Shrimp of War/Shrimp of War/Player.hpp"
+    "Shrimp of War/Shrimp of War/Spaceship.cpp"
+    "Shrimp of War/Shrimp of War/Spaceship.hpp"
+    "Shrimp of War/Shrimp of War/UI.h"
+    "Shrimp of War/Shrimp of War/UI.cpp"
+    "Shrimp of War/Shrimp of War/Vector.cpp"
+    "Shrimp of War/Shrimp of War/Vector.hpp"
+    )
 
 target_link_libraries(Shrimp-of-War SDL3::SDL3)
 
