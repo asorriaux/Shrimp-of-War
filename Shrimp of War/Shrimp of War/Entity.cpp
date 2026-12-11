@@ -1,7 +1,13 @@
 #include "Entity.hpp"
 
-
-
+Vector2 Entity::Get_pos() 
+{
+	return pos;
+}
+void Entity::Set_pos(Vector2 pos_)
+{
+	pos = pos_;
+}
 
 	void Entity::draw(){}
 
