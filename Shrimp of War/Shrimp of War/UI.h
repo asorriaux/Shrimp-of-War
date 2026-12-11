@@ -8,7 +8,7 @@ class UI{
 private:
     UI() {}
 
-    int hp();
+    int hp;
 
     int score;
 
@@ -19,7 +19,9 @@ public:
 
     void set_hp(int);
 
-    void set_score(int);
+    void reset_score();
+
+    void add_score(int);
 
     void set_level_name(std::string);
 
