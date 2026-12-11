@@ -13,8 +13,7 @@ void Bullet::move()
 		pos = pos + (dir * speed);
 	}
 	else
-	die();
-	
+	die();	
 }
 
 
