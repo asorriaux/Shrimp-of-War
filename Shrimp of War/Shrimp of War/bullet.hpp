@@ -2,6 +2,8 @@
 #include "Entity.hpp"
 #include "Spaceship.hpp"
 #include <algorithm>
+#include "Global_Data.hpp"
+
 class Bullet : public Entity
 {
 public:

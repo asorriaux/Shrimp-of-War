@@ -5,6 +5,11 @@
 #include "Parallax.h"
 #include <SDL3/SDL_events.h>
 
+GameLoop& GameLoop::getInstance() {
+    static GameLoop obj;
+    return obj;
+}
+
 void GameLoop::playing_loop()
 {
     // Calculate delta time && Screen size

@@ -3,6 +3,8 @@
 #include "Hitbox.hpp"
 #include <SDL3_image/SDL_image.h>
 #include "Global_Texture.hpp"
+#include "Global_Data.hpp"
+
 
 class Entity{
 private:

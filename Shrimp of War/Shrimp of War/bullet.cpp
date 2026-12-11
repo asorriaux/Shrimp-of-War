@@ -1,5 +1,5 @@
 #include "bullet.hpp"
-#include "Global_Data.hpp"
+
 
 void Bullet::die() 
 {
