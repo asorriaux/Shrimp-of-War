@@ -1,15 +1,17 @@
-#include <iostream>
 #include "GameLoop.h"
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 #include "Global_Data.hpp"
+#include "Global_Texture.hpp"
 
 
 
 void Setup_SDL()
 {
     SDL_CreateWindowAndRenderer("Shrimp o' War", 800, 670, 0, &Global_Data::getInstance().fenetre, &Global_Data::getInstance().rendu);
+    Global_Texture::getInstance().Load_Texture();
 }
+
 void Close_SDL()
 {
     SDL_DestroyRenderer(Global_Data::getInstance().rendu);
@@ -17,12 +19,10 @@ void Close_SDL()
     SDL_Quit();
 }
 
-
-
 int main()
 {
     Setup_SDL();
-    GameLoop::getInstance();
+    GameLoop::getInstance().main_loop();
     Close_SDL();
     return 0;
 }
