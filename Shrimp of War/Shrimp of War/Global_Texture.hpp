@@ -1,8 +1,8 @@
 #pragma once
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
-#include <vector>
 #include <string>
+#include <map>
 
 // It is a singleton
 // Use something like : UI::getInstance();
@@ -10,15 +10,36 @@ class Global_Texture {
 private:
     Global_Texture() {}
 
-    std::vector<SDL_Texture> all_texture;
+    std::map<int, SDL_Texture> all_texture;
 
-    std::vector<std::string> acces_path = {
-    "ballon.png",
-    "test.png"
+    std::map<int, std::string> acces_path = {
+        {u_boat, "u_boat.png"}, 
+
+        {torpilles, "torpilles.png"}, 
+        {bubbles, "bubbles.png"}, 
+
+        {pistol_shrimp, "pistol_shrimp.png"}, 
+        {jelly, "jelly.png"}, 
+        {turtle, "turtle.png"}, 
+
+        {mantis_shrimp, "mantis_shrimp.png"}, 
+        {shrimp_swarm, "shrimp_swarm.png"}, 
     };
 
 public:
-    enum Texture_id { test };
+    enum Texture_id { 
+        u_boat, 
+
+        torpilles,
+        bubbles,
+
+        pistol_shrimp,
+        jelly,
+        turtle,
+
+        mantis_shrimp,
+        shrimp_swarm,
+    };
 
     static Global_Texture& getInstance();
 
