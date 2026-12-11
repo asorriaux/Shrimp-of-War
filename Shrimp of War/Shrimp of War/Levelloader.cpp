@@ -1,7 +1,6 @@
 #include "LevelLoader.h"
 
 #include "Global_Data.hpp"
-#include "Global_Texture.hpp"
 #include "Parallax.h"
 #include "UI.h"
 #include "Pistol_shrimp.hpp"
