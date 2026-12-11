@@ -45,6 +45,8 @@ public:
 
     void Load_Texture();
 
+    void Clear_Texture();
+
     SDL_Texture Get_texture(Texture_id id);
 
 };
