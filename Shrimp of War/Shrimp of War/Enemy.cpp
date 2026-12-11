@@ -1,6 +1,7 @@
 #include "Enemy.hpp"
 #include "LevelLoader.h"
 #include "UI.h"
+#include "Global_Data.hpp"
 
 Vector2 Enemy::get_dir() 
 {
