@@ -1,4 +1,6 @@
 #include "Entity.hpp"
+#include "Global_Texture.hpp"
+#include "Global_Data.hpp"
 
 Vector2 Entity::Get_pos() 
 {

@@ -1,10 +1,5 @@
 #pragma once
 #include "Spaceship.hpp"
-#include "LevelLoader.h"
-#include "UI.h"
-#include "Global_Data.hpp"
-#include <algorithm>
-#include <vector>
 
 class Enemy : public Spaceship
 {

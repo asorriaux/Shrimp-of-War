@@ -1,4 +1,9 @@
 #include "Enemy.hpp"
+#include "LevelLoader.h"
+#include "UI.h"
+#include "Global_Data.hpp"
+#include <algorithm>
+#include <vector>
 
 
 Vector2 Enemy::get_dir() 
@@ -13,8 +18,7 @@ void Enemy::collide(Entity* entity)
 
 void Enemy::die()
 {
-	std::vector<Entity*> entity_coll = Global_Data::getInstance().all_entity;
-	std::erase(entity_coll, this);
+	std::erase(Global_Data::getInstance().all_entity, this);
 	LevelLoader::getInstance().spawner.enemie_died();
 	UI::getInstance().add_score(enemy_score);
 }
