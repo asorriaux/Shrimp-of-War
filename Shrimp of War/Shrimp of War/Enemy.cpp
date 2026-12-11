@@ -20,8 +20,9 @@ void Enemy::die()
 }
 bool Enemy::is_screen_border(Vector2 pos)
 {
-	if (pos.x <= 0) {
-
+	if (pos.x+hitbox.size.x <= 0) {
+		pos.x += Global_Data::getInstance().w_size.x;
 		return true;
 	}
+	return true;
 }
