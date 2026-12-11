@@ -9,10 +9,7 @@ void Bullet::die()
 
 void Bullet::move()
 {
-	if ( pos + hitbox.size > 0 && pos < 
-		&& 0 < pos.x + hitbox.size.x 
-		|| pos.y + hitbox.size.y > 0 
-		|| pos <= Global_Data::getInstance().w_size)
+	if ( pos + hitbox.size > 0 && pos < Global_Data::getInstance().w_size )
 	{
 		pos = pos + (dir * speed);
 	}
