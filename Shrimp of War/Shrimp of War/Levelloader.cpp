@@ -121,7 +121,7 @@ std::vector<Spawn> LevelLoader::parser(std::ifstream file)
 
             new_entity -> ready();
 
-            new_entity -> Set_pos({Global_Data::getInstance().screen_size.y, std::stof(Get_word(line, 3))});
+            new_entity -> Set_pos({Global_Data::getInstance().w_size.y, std::stof(Get_word(line, 3))});
 
             new_spawns.push_back({*new_entity,  std::stof(Get_word(line, 2))});
         }
@@ -137,7 +137,7 @@ void LevelLoader::next_level()
 
     if (current_level >= levels_path.size()) 
     {
-        Global_Data::getInstance().current_state = win_screen;
+        Global_Data::getInstance().current_state = Global_Data::win_screen;
     }
     else 
     {
