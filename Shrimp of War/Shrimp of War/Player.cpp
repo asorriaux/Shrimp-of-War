@@ -1,5 +1,5 @@
 #include "Player.hpp"
-
+#include "Global_Data.hpp"
 
 Vector2 Player::get_dir()
 {
