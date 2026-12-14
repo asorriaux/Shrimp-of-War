@@ -8,11 +8,11 @@ class UI{
 private:
     UI() {}
 
-    int hp;
+    int hp=3;
 
-    int score;
+    int score=0;
 
-    std::string level_name;
+    std::string level_name="level 1";
 
 public:
     static UI& getInstance() {
