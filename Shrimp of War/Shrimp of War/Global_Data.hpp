@@ -26,5 +26,5 @@ public:
 
     std::vector<Entity*> all_entity;
 
-    GameState current_state;
+    GameState current_state=menu_screen;
 };

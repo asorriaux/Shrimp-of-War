@@ -147,6 +147,6 @@ void LevelLoader::next_level()
     }
     else 
     {
-        spawner.set_new_pool(parser(std::ifstream("test.txt")));
+        spawner.set_new_pool(parser(std::ifstream("assets/test.txt")));
     }
 }

@@ -4,7 +4,7 @@
 #include "UI.h"
 #include "Parallax.h"
 #include <SDL3/SDL_events.h>
-
+#include <iostream>
 
 
 void GameLoop::playing_loop()
@@ -36,22 +36,33 @@ void GameLoop::menu_loop()
 {
     // Update (Input)
     SDL_Event event;
-    while (SDL_PollEvent(&event)) 
+    while (SDL_PollEvent(&event))
     {
-        if (event.type == SDL_EVENT_KEY_DOWN) 
+        if (event.type == SDL_EVENT_KEY_DOWN)
         {
-            switch (event.type) 
+            switch (event.key.scancode)
             {
-                case SDL_SCANCODE_SPACE:
-                    Global_Data::getInstance().current_state = Global_Data::playing;
-                    break;
-                case SDL_SCANCODE_ESCAPE:
-                    Global_Data::getInstance().current_state = Global_Data::quit;
-                    break;
+            case SDL_SCANCODE_SPACE:
+                LevelLoader::getInstance().next_level();
+                Global_Data::getInstance().current_state = Global_Data::playing;
+                break;
+            case SDL_SCANCODE_ESCAPE:
+                std::cout << "test";
+                Global_Data::getInstance().current_state = Global_Data::quit;
+                break;
             }
         }
     }
-    // Draw
+    //Draw()
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 0, 0, 0, SDL_ALPHA_OPAQUE);  
+    SDL_RenderClear(Global_Data::getInstance().rendu);  
+   
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 128, 114, SDL_ALPHA_OPAQUE);
+    SDL_SetRenderScale(Global_Data::getInstance().rendu, 2.0f, 2.0f);
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, 300, 100, "Shrimp o' War");
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 215, 0, SDL_ALPHA_OPAQUE);
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Play");
+    SDL_RenderPresent(Global_Data::getInstance().rendu);
 }
 
 void GameLoop::game_over_loop()
@@ -120,4 +131,6 @@ void GameLoop::main_loop()
                 return;
         }
     }
+
+    SDL_Delay(8);
 }
