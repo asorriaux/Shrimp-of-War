@@ -1,11 +1,6 @@
 #include "Global_Texture.hpp"
 #include "Global_Data.hpp"
 
-Global_Texture& Global_Texture::getInstance() {
-    static Global_Texture obj;
-    return obj;
-}
-
 void Global_Texture::Load_Texture()
 {
     for (auto& [id, path] : acces_path) 
