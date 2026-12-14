@@ -28,10 +28,11 @@ void Entity::draw()
        stamp, there isn't a limit to the number of times you can draw with it. */
 
     /* top left */
-    dst_rect.x = pos.x;
-    dst_rect.y = pos.y;
+    dst_rect.x = pos.x+10;
+    dst_rect.y = pos.y+10;
     dst_rect.w = 128.0f;
     dst_rect.h = 128.0f;
+	SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 255, 255, 255);
     SDL_RenderTexture(Global_Data::getInstance().rendu, &image, NULL, &dst_rect);
 }
 

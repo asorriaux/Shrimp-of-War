@@ -12,7 +12,7 @@
 #include <fstream>
 #include <vector>
 #include <algorithm>
-
+#include <iostream>
 
 void Spawner::update_spawner()
 {
@@ -162,21 +162,24 @@ void LevelLoader::next_level()
 void LevelLoader::first_level()
 {
     Global_Data::getInstance().all_player.clear();
+    Global_Data::getInstance().all_entity.clear();
 
-    int player_count;
+    int player_count = 1;
 
-    for (int i; i < player_count; i++)
+    for (int i = 0; i < player_count; i++)
     {
         Player new_player;
         new_player.ready();
-        Global_Data::getInstance().all_player.push_back(&new_player);
+        std::cout << new_player.Get_pos().x;
+        Global_Data::getInstance().all_entity.push_back(&new_player);
     }
 
-    Global_Data::getInstance().all_entity.clear();
+    
 
     for (Player* player : Global_Data::getInstance().all_player)
     {
-        Global_Data::getInstance().all_entity.push_back(player);
+        Global_Data::getInstance().all_entity.resize(1);
+        Global_Data::getInstance().all_entity[0]=player;
     }
 
     current_level = 0;

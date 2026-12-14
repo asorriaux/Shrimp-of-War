@@ -4,6 +4,8 @@
 
 void Player::ready()
 {
+    pos = Vector2 { 25,25 };
+    dir = Vector2 { 0,0 };
     speed = 10;
     hitbox.size = Vector2{ 50,50 };
     hp = 3;
@@ -22,7 +24,7 @@ Vector2 Player::get_dir()
     {
         if (event.type == SDL_EVENT_KEY_DOWN) 
         {
-            switch (event.type) 
+            switch (event.key.scancode) 
             {
                 case SDL_SCANCODE_Z:
                     return { 0,-1 };
@@ -49,7 +51,7 @@ void Player::action()
     {
         if (event.type == SDL_EVENT_KEY_DOWN) 
         {
-            switch (event.type) 
+            switch (event.key.scancode) 
             {
                 case SDL_SCANCODE_SPACE:
                     shoot();

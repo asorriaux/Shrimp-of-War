@@ -6,7 +6,6 @@
 #include <SDL3/SDL_events.h>
 #include <iostream>
 
-
 void GameLoop::playing_loop()
 {
     // Calculate delta time && Screen size
@@ -26,7 +25,10 @@ void GameLoop::playing_loop()
     }
     for (Entity* entity : Global_Data::getInstance().all_entity)
     {
-        entity->update();
+        std::cout << entity->Get_pos().x;
+        if (typeid(entity) == typeid(Player*))
+            std::cout << entity->Get_pos().x;
+        entity->ready();
     }
 
     // Draw
@@ -37,6 +39,7 @@ void GameLoop::playing_loop()
     Parallax::getInstance().draw();
     for (Entity* entity : Global_Data::getInstance().all_entity)
     {
+        std::cout << "draw for entity";
         entity->draw();
     }
     UI::getInstance().draw();
@@ -55,7 +58,7 @@ void GameLoop::menu_loop()
             switch (event.key.scancode)
             {
             case SDL_SCANCODE_SPACE:
-                LevelLoader::getInstance().next_level();
+                LevelLoader::getInstance().first_level();
                 Global_Data::getInstance().current_state = Global_Data::playing;
                 break;
             case SDL_SCANCODE_ESCAPE:
@@ -71,6 +74,7 @@ void GameLoop::menu_loop()
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 128, 114, SDL_ALPHA_OPAQUE);
     SDL_SetRenderScale(Global_Data::getInstance().rendu, 2.0f, 2.0f);
     SDL_RenderDebugText(Global_Data::getInstance().rendu, 300, 100, "Shrimp o' War");
+
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 215, 0, SDL_ALPHA_OPAQUE);
     SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Play");
     SDL_RenderPresent(Global_Data::getInstance().rendu);
