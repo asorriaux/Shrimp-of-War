@@ -142,10 +142,7 @@ void LevelLoader::next_level()
 {
     Global_Data::getInstance().all_entity.clear();
 
-    for (Player* player : Global_Data::getInstance().all_player)
-    {
-        Global_Data::getInstance().all_entity.push_back(player);
-    }
+    Global_Data::getInstance().all_entity.push_back(&Global_Data::getInstance().player);
 
     current_level += 1;
 
@@ -161,24 +158,12 @@ void LevelLoader::next_level()
 
 void LevelLoader::first_level()
 {
-    Global_Data::getInstance().all_player.clear();
-
-    int player_count;
-
-    for (int i; i < player_count; i++)
-    {
-        Player new_player;
-        new_player.ready();
-        Global_Data::getInstance().all_player.push_back(&new_player);
-    }
+    Global_Data::getInstance().player = *new Player;
 
     Global_Data::getInstance().all_entity.clear();
 
-    for (Player* player : Global_Data::getInstance().all_player)
-    {
-        Global_Data::getInstance().all_entity.push_back(player);
-    }
-
+    Global_Data::getInstance().all_entity.push_back(&Global_Data::getInstance().player);
+    
     current_level = 0;
     
     spawner.set_new_pool(parser(std::ifstream("assets/" + levels_path[current_level])));
