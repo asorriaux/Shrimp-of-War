@@ -5,11 +5,6 @@
 
 #include <SDL3/SDL.h>
 
-Parallax& Parallax::getInstance() {
-    static Parallax obj;
-    return obj;
-}
-
 void Parallax::set_theme(Theme theme)
 {
     plans.clear();

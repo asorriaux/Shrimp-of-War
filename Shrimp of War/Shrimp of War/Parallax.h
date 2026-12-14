@@ -25,7 +25,10 @@ private:
     std::vector<Plan> plans;
 
 public:
-    static Parallax& getInstance();
+    static Parallax& getInstance() {
+        static Parallax obj;
+        return obj;
+    }
 
     void set_theme(Theme);
 
