@@ -146,7 +146,7 @@ void LevelLoader::next_level()
     {
         Global_Data::getInstance().all_entity.push_back(player);
     }
-    
+
     current_level += 1;
 
     if (current_level >= levels_path.size()) 
@@ -163,7 +163,14 @@ void LevelLoader::first_level()
 {
     Global_Data::getInstance().all_player.clear();
 
-    Global_Data::getInstance().all_player.push_back(new Player);
+    int player_count;
+
+    for (int i; i < player_count; i++)
+    {
+        Player new_player;
+        new_player.ready();
+        Global_Data::getInstance().all_player.push_back(&new_player);
+    }
 
     Global_Data::getInstance().all_entity.clear();
 
