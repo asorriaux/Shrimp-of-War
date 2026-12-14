@@ -24,12 +24,18 @@ void GameLoop::playing_loop()
     }
 
     // Draw
+    /* as you can see from this, rendering draws over whatever was drawn before it. */
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 0, 0, 0, SDL_ALPHA_OPAQUE);  /* black, full alpha */
+    SDL_RenderClear(Global_Data::getInstance().rendu);  /* start with a blank canvas. */
+
     Parallax::getInstance().draw();
     for (Entity* entity : Global_Data::getInstance().all_entity)
     {
         entity->draw();
     }
     UI::getInstance().draw();
+
+    SDL_RenderPresent(Global_Data::getInstance().rendu);  /* put it all on the screen! */
 }
 
 void GameLoop::menu_loop()
