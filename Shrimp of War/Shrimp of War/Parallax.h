@@ -7,7 +7,7 @@
 enum Theme{Seaside, Ocean, Abyss};
 
 struct Plan{
-    SDL_Texture image;
+    SDL_Texture* image;
 
     Vector2 Offset = {1.0f, 0.0f};
 

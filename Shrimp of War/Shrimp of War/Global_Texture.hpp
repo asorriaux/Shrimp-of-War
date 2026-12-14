@@ -10,7 +10,7 @@ class Global_Texture {
 private:
     Global_Texture() {}
 
-    std::map<int, SDL_Texture> all_texture;
+    std::map<int, SDL_Texture*> all_texture;
 
     std::map<int, std::string> acces_path = {
         {u_boat, "u_boat.png"}, 
@@ -50,6 +50,6 @@ public:
 
     void Clear_Texture();
 
-    SDL_Texture Get_texture(Global_Texture::Texture_id id);
+    SDL_Texture* Get_texture(Global_Texture::Texture_id id);
 
 };

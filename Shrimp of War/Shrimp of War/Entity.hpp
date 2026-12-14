@@ -7,7 +7,7 @@
 
 class Entity{
 private:
-	SDL_Texture image;
+	SDL_Texture* image;
 
 protected:
 	Vector2 pos;
@@ -20,7 +20,7 @@ protected:
 
 	virtual void collide(Entity* entity) {}
 
-	SDL_Texture Get_image();
+	SDL_Texture* Get_image();
 
 	void Set_image(Global_Texture::Texture_id id);
 

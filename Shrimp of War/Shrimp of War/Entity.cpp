@@ -32,7 +32,11 @@ void Entity::draw()
     dst_rect.y = pos.y;
     dst_rect.w = 128.0f;
     dst_rect.h = 128.0f;
-    SDL_RenderTexture(Global_Data::getInstance().rendu, &image, NULL, &dst_rect);
+	if (!image)
+	{
+
+	}
+    SDL_RenderTexture(Global_Data::getInstance().rendu, image, NULL, &dst_rect);
 }
 
 void Entity::check_col() 
