@@ -8,7 +8,7 @@ find_package(SDL3_image REQUIRED)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(Shrimp-of-War 
-    "Shrimp of War/Shrimp of War/Alligator_snapping_turtle.hpp"
+    "Shrimp of War/Shrimp of War/Snapping_turtle.hpp"
     "Shrimp of War/Shrimp of War/bullet.hpp"
     "Shrimp of War/Shrimp of War/bullet.cpp"
     "Shrimp of War/Shrimp of War/Enemy.hpp"
