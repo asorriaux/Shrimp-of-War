@@ -4,8 +4,8 @@
 class Mantis_shrimp : public Enemy
 {
 public : 
-	void die() override;
-	void action() override;
+	virtual void die() override;
+	virtual void action() override;
 protected :
 	SDL_Texture image;
 	Hitbox hitbox;
