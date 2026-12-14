@@ -55,8 +55,9 @@ public:
         return obj;
     }
 
-
     Spawner spawner;
 
     void next_level();
+
+    void first_level();
 };
