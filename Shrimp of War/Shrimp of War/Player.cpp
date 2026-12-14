@@ -1,5 +1,18 @@
 #include "Player.hpp"
 #include "Global_Data.hpp"
+#include "UI.h"
+
+void Player::ready()
+{
+    speed = 10;
+    hitbox.size = Vector2{ 50,50 };
+    hp = 3;
+    UI::getInstance().set_hp(hp);
+    Set_image(Global_Texture::u_boat);
+    cooldown = 0.5;
+    bullet_offset = Vector2{10,0};
+}
+
 
 Vector2 Player::get_dir()
 {

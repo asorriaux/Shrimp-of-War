@@ -18,6 +18,12 @@ void GameLoop::playing_loop()
     // Update
     Parallax::getInstance().update();
     LevelLoader::getInstance().spawner.update_spawner();
+    SDL_Event event;
+    while (SDL_PollEvent(&event))
+    {
+        if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_ESCAPE)
+            Global_Data::getInstance().current_state = Global_Data::quit;
+    }
     for (Entity* entity : Global_Data::getInstance().all_entity)
     {
         entity->update();
@@ -48,16 +54,13 @@ void GameLoop::menu_loop()
         {
             switch (event.key.scancode)
             {
-                case SDL_SCANCODE_SPACE:
-                    LevelLoader::getInstance().first_level();
-                    Global_Data::getInstance().current_state = Global_Data::playing;
-                    break;
-                case SDL_SCANCODE_ESCAPE:
-                    std::cout << "test";
-                    Global_Data::getInstance().current_state = Global_Data::quit;
-                    break;
-                default:
-                    break;
+            case SDL_SCANCODE_SPACE:
+                LevelLoader::getInstance().next_level();
+                Global_Data::getInstance().current_state = Global_Data::playing;
+                break;
+            case SDL_SCANCODE_ESCAPE:
+                Global_Data::getInstance().current_state = Global_Data::quit;
+                break;
             }
         }
     }
