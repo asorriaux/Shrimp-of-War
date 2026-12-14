@@ -24,10 +24,7 @@ void GameLoop::playing_loop()
     }
     for (Entity* entity : Global_Data::getInstance().all_entity)
     {
-        std::cout << entity->Get_pos().x;
-        if (typeid(entity) == typeid(Player*))
-            std::cout << entity->Get_pos().x;
-        entity->ready();
+        entity->update();
     }
 
     // Draw
@@ -38,7 +35,6 @@ void GameLoop::playing_loop()
     Parallax::getInstance().draw();
     for (Entity* entity : Global_Data::getInstance().all_entity)
     {
-        std::cout << "draw for entity";
         entity->draw();
     }
     UI::getInstance().draw();
