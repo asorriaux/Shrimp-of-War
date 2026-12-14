@@ -41,7 +41,10 @@ public:
         shrimp_swarm,
     };
 
-    static Global_Texture& getInstance();
+    static Global_Texture& getInstance() {
+        static Global_Texture obj;
+        return obj;
+    }
 
     void Load_Texture();
 
