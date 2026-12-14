@@ -1,7 +1,7 @@
 #pragma once
 #include "Enemy.hpp"
 
-class Alligator_snaping_turtle : public Enemy
+class Snaping_turtle : public Enemy
 {
 public: 
 	void action() override {}
