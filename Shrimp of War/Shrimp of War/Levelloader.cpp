@@ -12,10 +12,6 @@
 #include <vector>
 #include <algorithm>
 
-LevelLoader& LevelLoader::getInstance() {
-    static LevelLoader obj;
-    return obj;
-}
 
 void Spawner::update_spawner()
 {

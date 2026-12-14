@@ -16,7 +16,10 @@ private:
     void win_loop();
 
 public:
-    static GameLoop& getInstance();
+    static GameLoop& getInstance() {
+        static GameLoop obj;
+        return obj;
+    }
 
     void main_loop();
 };

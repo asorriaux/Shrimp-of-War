@@ -15,7 +15,10 @@ private:
     std::string level_name;
 
 public:
-    static UI& getInstance();
+    static UI& getInstance() {
+        static UI obj;
+        return obj;
+    }
 
     void set_hp(int);
 

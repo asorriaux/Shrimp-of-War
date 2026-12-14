@@ -1,9 +1,6 @@
 #include "UI.h"
 
-UI& UI::getInstance() {
-    static UI obj;
-    return obj;
-}
+
 
 void UI::set_hp(int new_hp)
 {

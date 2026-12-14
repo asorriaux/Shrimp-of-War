@@ -50,7 +50,11 @@ private:
     };
 
 public:
-    static LevelLoader& getInstance();
+    static LevelLoader& getInstance() {
+        static LevelLoader obj;
+        return obj;
+    }
+
 
     Spawner spawner;
 

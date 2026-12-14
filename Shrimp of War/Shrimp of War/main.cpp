@@ -9,7 +9,7 @@ const int w_size_y = 720;
 
 void Setup_SDL()
 {
-  //  Global_Data::getInstance().w_size = {w_size_x, w_size_y};
+   Global_Data::getInstance().w_size = {w_size_x, w_size_y};
 
     SDL_CreateWindowAndRenderer("Shrimp o' War", w_size_x, w_size_y, 0, &Global_Data::getInstance().fenetre, &Global_Data::getInstance().rendu);
     
