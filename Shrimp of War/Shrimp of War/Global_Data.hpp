@@ -3,6 +3,7 @@
 #include <SDL3_image/SDL_image.h>
 #include <vector>
 #include "Entity.hpp"
+#include "Player.hpp"
 #include "Vector.hpp"
 
 // It is a singleton
@@ -23,6 +24,8 @@ public:
 
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
+
+    std::vector<Player*> all_player; // I want to make it possible for multipleyer... Just in case
 
     std::vector<Entity*> all_entity;
 

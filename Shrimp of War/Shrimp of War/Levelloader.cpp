@@ -2,6 +2,7 @@
 
 #include "Global_Data.hpp"
 #include "Parallax.h"
+#include "Player.hpp"
 #include "UI.h"
 #include "Pistol_shrimp.hpp"
 #include "Snapping_turtle.hpp"
@@ -139,6 +140,13 @@ std::vector<Spawn*> LevelLoader::parser(std::ifstream file)
 
 void LevelLoader::next_level()
 {
+    Global_Data::getInstance().all_entity.clear();
+
+    for (Player* player : Global_Data::getInstance().all_player)
+    {
+        Global_Data::getInstance().all_entity.push_back(player);
+    }
+    
     current_level += 1;
 
     if (current_level >= levels_path.size()) 
@@ -147,6 +155,24 @@ void LevelLoader::next_level()
     }
     else 
     {
-        spawner.set_new_pool(parser(std::ifstream("assets/test.txt")));
+        spawner.set_new_pool(parser(std::ifstream("assets/" + levels_path[current_level])));
     }
+}
+
+void LevelLoader::first_level()
+{
+    Global_Data::getInstance().all_player.clear();
+
+    Global_Data::getInstance().all_player.push_back(new Player);
+
+    Global_Data::getInstance().all_entity.clear();
+
+    for (Player* player : Global_Data::getInstance().all_player)
+    {
+        Global_Data::getInstance().all_entity.push_back(player);
+    }
+
+    current_level = 0;
+    
+    spawner.set_new_pool(parser(std::ifstream("assets/" + levels_path[current_level])));
 }

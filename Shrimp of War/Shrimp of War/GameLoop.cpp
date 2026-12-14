@@ -84,13 +84,15 @@ void GameLoop::game_over_loop()
     {
         if (event.type == SDL_EVENT_KEY_DOWN) 
         {
-            switch (event.type) 
+            switch (event.key.scancode) 
             {
                 case SDL_SCANCODE_SPACE:
                     Global_Data::getInstance().current_state = Global_Data::playing;
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::quit;
+                    break;
+                default:
                     break;
             }
         }
@@ -107,13 +109,15 @@ void GameLoop::win_loop()
     {
         if (event.type == SDL_EVENT_KEY_DOWN) 
         {
-            switch (event.type) 
+            switch (event.key.scancode) 
             {
                 case SDL_SCANCODE_SPACE:
                     Global_Data::getInstance().current_state = Global_Data::playing;
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::quit;
+                    break;
+                default:
                     break;
             }
         }
