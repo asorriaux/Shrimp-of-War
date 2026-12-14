@@ -5,7 +5,8 @@ void Global_Texture::Load_Texture()
 {
     for (auto& [id, path] : acces_path) 
     {
-        all_texture.insert({id, *IMG_LoadTexture(Global_Data::getInstance().rendu, path.c_str())});
+        std::string true_path = "assets/" + path;
+        all_texture.insert({id, *IMG_LoadTexture(Global_Data::getInstance().rendu, true_path.c_str())});
     }
 }
 

@@ -13,7 +13,7 @@ void Setup_SDL()
 
     SDL_CreateWindowAndRenderer("Shrimp o' War", w_size_x, w_size_y, 0, &Global_Data::getInstance().fenetre, &Global_Data::getInstance().rendu);
     
-    Global_Texture::getInstance().Load_Texture();
+    Global_Texture::getInstance();//.Load_Texture();
 }
 
 void Close_SDL()
