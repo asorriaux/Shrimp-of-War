@@ -14,7 +14,10 @@ public:
 
     enum GameState{playing, win_screen, game_over_screen, menu_screen, quit};
 
-    static Global_Data& getInstance();
+    static Global_Data& getInstance() {
+        static Global_Data obj;
+        return obj;
+    }
 
     Vector2 w_size;
 
