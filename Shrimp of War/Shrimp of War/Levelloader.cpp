@@ -12,7 +12,7 @@
 #include <fstream>
 #include <vector>
 #include <algorithm>
-#include <iostream>
+
 
 void Spawner::update_spawner()
 {
@@ -142,10 +142,7 @@ void LevelLoader::next_level()
 {
     Global_Data::getInstance().all_entity.clear();
 
-    for (Player* player : Global_Data::getInstance().all_player)
-    {
-        Global_Data::getInstance().all_entity.push_back(player);
-    }
+    Global_Data::getInstance().all_entity.push_back(&Global_Data::getInstance().player);
 
     current_level += 1;
 
@@ -161,27 +158,12 @@ void LevelLoader::next_level()
 
 void LevelLoader::first_level()
 {
-    Global_Data::getInstance().all_player.clear();
+    Global_Data::getInstance().player = *new Player;
+
     Global_Data::getInstance().all_entity.clear();
 
-    int player_count = 1;
-
-    for (int i = 0; i < player_count; i++)
-    {
-        Player new_player;
-        new_player.ready();
-        std::cout << new_player.Get_pos().x;
-        Global_Data::getInstance().all_entity.push_back(&new_player);
-    }
-
+    Global_Data::getInstance().all_entity.push_back(&Global_Data::getInstance().player);
     
-
-    for (Player* player : Global_Data::getInstance().all_player)
-    {
-        Global_Data::getInstance().all_entity.resize(1);
-        Global_Data::getInstance().all_entity[0]=player;
-    }
-
     current_level = 0;
     
     spawner.set_new_pool(parser(std::ifstream("assets/" + levels_path[current_level])));

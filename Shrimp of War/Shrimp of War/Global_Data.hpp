@@ -25,7 +25,7 @@ public:
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
 
-    std::vector<Player*> all_player; // I want to make it possible for multipleyer... Just in case
+    Player player; // I want to make it possible for multipleyer... Just in case
 
     std::vector<Entity*> all_entity;
 

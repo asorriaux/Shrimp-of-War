@@ -3,8 +3,7 @@
 #include "LevelLoader.h"
 #include "UI.h"
 #include "Parallax.h"
-#include <SDL3/SDL_events.h>
-#include <iostream>
+#include <SDL3/SDL_events.h>*
 
 void GameLoop::playing_loop()
 {
