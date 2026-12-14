@@ -4,7 +4,7 @@
 #include "Parallax.h"
 #include "UI.h"
 #include "Pistol_shrimp.hpp"
-#include "Alligator_snapping_turtle.hpp"
+#include "Snapping_turtle.hpp"
 #include "Jellyfish.hpp"
 #include "Mantis_Shrimp.hpp"
 
@@ -122,7 +122,7 @@ std::vector<Spawn*> LevelLoader::parser(std::ifstream file)
             
             if (type == "Pistol") new_entity = new Pistol_Shrimp;
             else if (type == "Jelly") new_entity = new Jellyfish;
-            else if (type == "Turtle") new_entity = new Alligator_snaping_turtle;
+            else if (type == "Turtle") new_entity = new Snaping_turtle;
             else if (type == "Boss") new_entity = new Mantis_shrimp;
             else new_entity = new Pistol_Shrimp;
 
