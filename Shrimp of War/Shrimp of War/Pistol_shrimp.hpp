@@ -4,7 +4,7 @@
 class Pistol_Shrimp : public Enemy
 {
 public:
-	virtual void action() override;
+	void action() override {}
 protected :
 	SDL_Texture image;
 	Hitbox hitbox;
