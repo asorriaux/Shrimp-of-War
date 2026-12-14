@@ -1,4 +1,5 @@
 #include "Spaceship.hpp"
+#include "Vector.hpp"
 
 void Spaceship::take_damage(int damage)
 {
@@ -15,11 +16,11 @@ void Spaceship::take_damage(int damage)
 
 void Spaceship::move()
 {	
-	if (is_screen_border(pos = pos + (get_dir() * speed)))
+	Vector2 next_pos = pos + (get_dir() * speed);
+	if (is_screen_border(next_pos))
 	{
-		pos = pos + (get_dir() * speed);
+		pos = next_pos;
 	}
-		
 }
 
 void Spaceship::update() 

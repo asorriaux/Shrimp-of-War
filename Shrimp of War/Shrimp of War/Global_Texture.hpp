@@ -7,25 +7,6 @@
 // It is a singleton
 // Use something like : UI::getInstance();
 class Global_Texture {
-private:
-    Global_Texture() {}
-
-    std::map<int, SDL_Texture*> all_texture;
-
-    std::map<int, std::string> acces_path = {
-        {u_boat, "u_boat.png"}, 
-
-        {torpilles, "torpilles.png"}, 
-        {bubbles, "bubbles.png"}, 
-
-        {pistol_shrimp, "pistol_shrimp.png"}, 
-        {jelly, "jelly.png"}, 
-        {turtle, "turtle.png"}, 
-
-        {mantis_shrimp, "mantis_shrimp.png"}, 
-        {shrimp_swarm, "shrimp_swarm.png"}, 
-    };
-
 public:
     enum Texture_id { 
         u_boat, 
@@ -52,4 +33,22 @@ public:
 
     SDL_Texture* Get_texture(Global_Texture::Texture_id id);
 
+private:
+    Global_Texture() {}
+
+    std::map<int, SDL_Texture*> all_texture;
+
+    std::map<Texture_id, std::string> acces_path = {
+        {u_boat, "u_boat.png"}, 
+
+        {torpilles, "torpilles.png"}, 
+        {bubbles, "bubbles.png"}, 
+
+        {pistol_shrimp, "pistol_shrimp.png"}, 
+        {jelly, "jelly.png"}, 
+        {turtle, "turtle.png"}, 
+
+        {mantis_shrimp, "mantis_shrimp.png"}, 
+        {shrimp_swarm, "shrimp_swarm.png"}, 
+    };
 };

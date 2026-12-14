@@ -3,7 +3,7 @@
 #include "LevelLoader.h"
 #include "UI.h"
 #include "Parallax.h"
-#include <SDL3/SDL_events.h>*
+#include <SDL3/SDL_events.h>
 
 void GameLoop::playing_loop()
 {
@@ -16,12 +16,6 @@ void GameLoop::playing_loop()
     // Update
     Parallax::getInstance().update();
     LevelLoader::getInstance().spawner.update_spawner();
-    SDL_Event event;
-    while (SDL_PollEvent(&event))
-    {
-        if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_ESCAPE)
-            Global_Data::getInstance().current_state = Global_Data::quit;
-    }
     for (Entity* entity : Global_Data::getInstance().all_entity)
     {
         entity->update();

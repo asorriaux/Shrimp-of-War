@@ -21,6 +21,8 @@ void Entity::Set_dir(Vector2 dir_)
 
 void Entity::draw()
 {
+	//std::cout << "drawing" << std::endl;
+
 	SDL_FRect dst_rect;
 
 
@@ -34,8 +36,8 @@ void Entity::draw()
     dst_rect.h = 128.0f;
 	if (!image)
 	{
-
-	}
+		//SDL_Log("Image not working, ptr is : %s", image);
+	} 
     SDL_RenderTexture(Global_Data::getInstance().rendu, image, NULL, &dst_rect);
 }
 
@@ -57,6 +59,8 @@ void Entity::check_col()
 void Entity::Set_image(Global_Texture::Texture_id id) 
 {
 	image = Global_Texture::getInstance().Get_texture(id);
+
+	SDL_Log("Image set, ptr is : %s", image);
 }
 		
 
