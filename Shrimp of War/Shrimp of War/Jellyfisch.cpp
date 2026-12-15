@@ -3,6 +3,7 @@
 void Jellyfish::ready()
 {
 	dir = Vector2{ -1,1 };
+	Set_dir({ -1,1 });
 	speed = 20;
 	hitbox.size = Vector2{ 50,50 };
 	hp = 1;
