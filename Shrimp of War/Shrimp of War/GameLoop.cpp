@@ -16,7 +16,8 @@ void GameLoop::playing_loop()
     // Update
     Parallax::getInstance().update();
     LevelLoader::getInstance().spawner.update_spawner();
-    for (Entity* entity : Global_Data::getInstance().all_entity)
+    std::vector<Entity*> temp_entity = Global_Data::getInstance().all_entity;
+    for (Entity* entity : temp_entity)
     {
         entity->update();
     }
