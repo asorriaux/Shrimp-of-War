@@ -14,9 +14,9 @@
 #include <algorithm>
 
 
-void Spawner::update_spawner()
+void Spawner::update_spawner(float delta_time)
 {
-    current_time += 1;
+    current_time += 1 * delta_time;
 
     std::vector<Spawn*> temp_entity = Entity_Pooling;
 

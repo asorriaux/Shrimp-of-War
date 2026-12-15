@@ -4,15 +4,15 @@
 class Spaceship : public Entity
 {
 public:
-	void update() override;
+	void update(float) override;
 
-	void move();
+	void move(float);
 
 	virtual void shoot() {}
 
 	void take_damage(int damage) override;
 
-	virtual void action() {}
+	virtual void action(float) {}
 
 	virtual void die(){}
 

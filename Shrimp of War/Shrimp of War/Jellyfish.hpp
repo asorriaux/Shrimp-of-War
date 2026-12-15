@@ -4,7 +4,7 @@
 class Jellyfish : public Enemy
 {
 public:
-	void action() override {}
+	void action(float) override {}
 protected :
 	SDL_Texture image;
 	Hitbox hitbox;

@@ -30,7 +30,7 @@ void Player::shoot()
     Global_Data::getInstance().all_entity.push_back(new_entity);
 }
 
-void Player::action()
+void Player::action(float delta_time)
 {
     SDL_Event event;
 

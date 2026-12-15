@@ -26,7 +26,7 @@ private :
 
 public :
 
-    void update_spawner();
+    void update_spawner(float);
 
     void enemie_died();
 

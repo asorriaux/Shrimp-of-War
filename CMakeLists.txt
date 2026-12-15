@@ -18,7 +18,6 @@ add_executable(Shrimp-of-War
     "Shrimp of War/Shrimp of War/Entity.cpp"
     "Shrimp of War/Shrimp of War/GameLoop.h"
     "Shrimp of War/Shrimp of War/GameLoop.cpp"
-    "Shrimp of War/Shrimp of War/Global_Data.cpp"
     "Shrimp of War/Shrimp of War/Global_Data.hpp"
     "Shrimp of War/Shrimp of War/Global_Texture.cpp"
     "Shrimp of War/Shrimp of War/Global_Texture.hpp"

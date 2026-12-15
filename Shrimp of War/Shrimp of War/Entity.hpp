@@ -27,7 +27,7 @@ protected:
 public: 
 	virtual void ready() {}
 
-	virtual void update() {}
+	virtual void update(float) {}
 
 	virtual void draw();
 

@@ -4,9 +4,9 @@
 class Bullet : public Entity
 {
 public:
-	void update() override;
+	void update(float) override;
 	void collide(Entity* entity) override;
-	void move();
+	void move(float);
 	void die();
 protected :
 	int damage;

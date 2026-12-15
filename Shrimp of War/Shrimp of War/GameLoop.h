@@ -15,6 +15,10 @@ private:
 
     void win_loop();
 
+    float delta_time;
+
+    unsigned int lastTime;
+
 public:
     static GameLoop& getInstance() {
         static GameLoop obj;
