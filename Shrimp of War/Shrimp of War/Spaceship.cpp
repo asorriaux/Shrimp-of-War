@@ -16,7 +16,7 @@ void Spaceship::take_damage(int damage)
 
 void Spaceship::move()
 {	
-	Vector2 next_pos = pos + (get_dir() * speed);
+	Vector2 next_pos = pos + (dir * speed);
 	if (is_screen_border(next_pos))
 	{
 		pos = next_pos;
