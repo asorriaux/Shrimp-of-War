@@ -14,7 +14,7 @@ void Global_Texture::Load_Texture()
         {
             SDL_Log("Couldn't load png: %s", SDL_GetError());
         } else {
-            SDL_Log("Texture ptr : %s", Get_texture(id));
+            SDL_Log("Texture ptr : %p", Get_texture(id));
 	    }
     }
 }

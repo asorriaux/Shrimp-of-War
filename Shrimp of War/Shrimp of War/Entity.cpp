@@ -60,7 +60,7 @@ void Entity::Set_image(Global_Texture::Texture_id id)
 {
 	image = Global_Texture::getInstance().Get_texture(id);
 
-	SDL_Log("Image set, ptr is : %s", image);
+	SDL_Log("Image set, ptr is : %p", image);
 }
 		
 
