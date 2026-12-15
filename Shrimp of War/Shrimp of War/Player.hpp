@@ -6,8 +6,6 @@ class Player : public Spaceship
 public :
 	void ready() override;
 
-	Vector2 get_dir() override;
-
 	void collide(Entity* entity) override {}
 
 	void action() override;

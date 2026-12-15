@@ -12,8 +12,6 @@ public:
 
 	void take_damage(int damage) override;
 
-	virtual Vector2 get_dir() {return {0, 0};}
-
 	virtual void action() {}
 
 	virtual void die(){}

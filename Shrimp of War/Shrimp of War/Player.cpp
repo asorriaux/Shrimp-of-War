@@ -16,34 +16,6 @@ void Player::ready()
     bullet_offset = Vector2{10,0};
 }
 
-
-Vector2 Player::get_dir()
-{
-    SDL_Event event;
-    
-    while (SDL_PollEvent(&event)) 
-    {
-        if (event.type == SDL_EVENT_KEY_DOWN) 
-        {
-            switch (event.key.scancode) 
-            {
-                case SDL_SCANCODE_Z:
-                    return { 0,-1 };
-                case SDL_SCANCODE_S:
-                    return { 0,1 };
-                case SDL_SCANCODE_Q:
-                    return { -1,0 };
-                case SDL_SCANCODE_D:
-                    return { 1,0 };
-                default:
-                    break;
-            }
-        }
-    }
-
-    return { 0,0 };
-}
-
 void Player::shoot()
 {
     Entity* new_entity;
@@ -73,6 +45,18 @@ void Player::action()
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::quit;
+                    break;
+                case SDL_SCANCODE_Z:
+                    dir = { 0,-1 };
+                    break;
+                case SDL_SCANCODE_S:
+                    dir = { 0,1 };
+                    break;
+                case SDL_SCANCODE_Q:
+                    dir = { -1,0 };
+                    break;
+                case SDL_SCANCODE_D:
+                    dir = { 1,0 };
                     break;
                 default:
                     break;
