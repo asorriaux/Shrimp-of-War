@@ -24,9 +24,11 @@ void Spawner::update_spawner(float delta_time)
     {
         if (spawn->time <= current_time)
         {
+            SDL_Log("Spawning Entity at : %f", current_time);
+
             Global_Data::getInstance().all_entity.push_back(spawn->entity);
 
-            spawn->entity->ready();
+            spawn -> entity -> ready();
 
             Entity_Pooling.erase(std::remove(Entity_Pooling.begin(), Entity_Pooling.end(), spawn), Entity_Pooling.end());
         }
@@ -77,8 +79,15 @@ std::string Get_word(std::string phrase, int position){
 }
 
 // Biggest brain on earth
-std::vector<Spawn*> LevelLoader::parser(std::ifstream file)
+std::vector<Spawn*> LevelLoader::parser(std::string path)
 {
+    std::ifstream file = std::ifstream(path);
+
+    if(!file)
+    {
+        SDL_Log("Can't read File at : %s", path.c_str());
+    }
+
     std::vector<Spawn*> new_spawns;
 
     std::string line;
@@ -86,6 +95,8 @@ std::vector<Spawn*> LevelLoader::parser(std::ifstream file)
     std::string type;
 
     while (getline(file, line)) {
+
+        SDL_Log("Reading Line : %s", line.c_str());
 
         type = Get_word(line, 1);
 
@@ -152,7 +163,7 @@ void LevelLoader::next_level()
     }
     else 
     {
-        spawner.set_new_pool(parser(std::ifstream("assets/" + levels_path[current_level])));
+        spawner.set_new_pool(parser("assets/" + levels_path[current_level]));
     }
 }
 
@@ -168,5 +179,5 @@ void LevelLoader::first_level()
     
     current_level = 0;
     
-    spawner.set_new_pool(parser(std::ifstream("assets/" + levels_path[current_level])));
+    spawner.set_new_pool(parser("assets/" + levels_path[current_level]));
 }
