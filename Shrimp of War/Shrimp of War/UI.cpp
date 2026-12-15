@@ -30,7 +30,7 @@ void UI::set_level_name(std::string new_level_name)
 void UI::draw()
 {
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 0, 0, 0, SDL_ALPHA_OPAQUE);
-    SDL_RenderClear(Global_Data::getInstance().rendu);
+    
 
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 65, 105, 225, SDL_ALPHA_OPAQUE);
     SDL_SetRenderScale(Global_Data::getInstance().rendu, 2.0f, 2.0f);
