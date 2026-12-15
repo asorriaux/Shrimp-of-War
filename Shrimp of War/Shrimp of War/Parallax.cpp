@@ -32,7 +32,7 @@ void Parallax::set_theme(Theme theme)
     }
 }
 
-void Parallax::update()
+void Parallax::update(float delta_time)
 {
     // get W size
     int w_size_x = 0;
@@ -43,7 +43,7 @@ void Parallax::update()
     for (Plan& plan : plans)
     {
         // move
-        plan.pos = plan.pos + plan.Offset;
+        plan.pos = plan.pos + (plan.Offset * delta_time);
 
         // Loop back at the start
         if (plan.pos.x > w_size_x)

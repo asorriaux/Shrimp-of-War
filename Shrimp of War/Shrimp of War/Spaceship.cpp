@@ -14,18 +14,18 @@ void Spaceship::take_damage(int damage)
 	}
 }
 
-void Spaceship::move()
+void Spaceship::move(float delta_time)
 {	
-	Vector2 next_pos = pos + (get_dir() * speed);
+	Vector2 next_pos = pos + (get_dir() * speed * delta_time);
 	if (is_screen_border(next_pos))
 	{
 		pos = next_pos;
 	}
 }
 
-void Spaceship::update() 
+void Spaceship::update(float delta_time) 
 {
-	move();
+	move(delta_time);
 	check_col();
-	action();
+	action(delta_time);
 }

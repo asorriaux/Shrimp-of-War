@@ -32,7 +32,7 @@ public:
 
     void set_theme(Theme);
 
-    void update();
+    void update(float);
 
     void draw();
 };

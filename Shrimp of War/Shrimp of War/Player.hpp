@@ -10,7 +10,7 @@ public :
 
 	void collide(Entity* entity) override {}
 
-	void action() override;
+	void action(float) override;
 
 	void die() override;
 

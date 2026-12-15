@@ -43,7 +43,7 @@ Vector2 Player::get_dir()
     return { 0,0 };
 }
 
-void Player::action()
+void Player::action(float delta_time)
 {
     SDL_Event event;
 

@@ -8,17 +8,21 @@
 void GameLoop::playing_loop()
 {
     // Calculate delta time && Screen size
+    unsigned int currentTime = SDL_GetTicks();
+    delta_time = lastTime - currentTime;
+    lastTime = currentTime;
+
     int w_size_x = 0;
     int w_size_y = 0;
     SDL_GetWindowSize(Global_Data::getInstance().fenetre, &w_size_x, &w_size_y);
     Global_Data::getInstance().w_size = {(float)w_size_x, (float)w_size_y};
 
     // Update
-    Parallax::getInstance().update();
-    LevelLoader::getInstance().spawner.update_spawner();
+    Parallax::getInstance().update(delta_time);
+    LevelLoader::getInstance().spawner.update_spawner(delta_time);
     for (Entity* entity : Global_Data::getInstance().all_entity)
     {
-        entity->update();
+        entity->update(delta_time);
     }
 
     // Draw

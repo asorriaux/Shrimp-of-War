@@ -7,11 +7,11 @@ void Bullet::die()
 	std::erase(Global_Data::getInstance().all_entity, this);
 }
 
-void Bullet::move()
+void Bullet::move(float delta_time)
 {
 	if ( pos + hitbox.size > 0 && pos < Global_Data::getInstance().w_size )
 	{
-		pos = pos + (dir * speed);
+		pos = pos + (dir * speed * delta_time);
 	}
 	else
 	{
@@ -21,12 +21,12 @@ void Bullet::move()
 
 void Bullet::collide(Entity* entity) 
 {
-	entity->take_damage(damage);
+	entity -> take_damage(damage);
 	die();
 }
 
-void Bullet::update()
+void Bullet::update(float delta_time)
 {
-	move();
+	move(delta_time);
 	check_col();
 }
