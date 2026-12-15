@@ -29,6 +29,7 @@ add_executable(Shrimp-of-War
     "Shrimp of War/Shrimp of War/LevelLoader.h"
     "Shrimp of War/Shrimp of War/main.cpp"
     "Shrimp of War/Shrimp of War/Mantis_Shrimp.hpp"
+    "Shrimp of War/Shrimp of War/Mantis_Shrimp.cpp"
     "Shrimp of War/Shrimp of War/Parallax.cpp"
     "Shrimp of War/Shrimp of War/Parallax.h"
     "Shrimp of War/Shrimp of War/Pistol_shrimp.hpp"
