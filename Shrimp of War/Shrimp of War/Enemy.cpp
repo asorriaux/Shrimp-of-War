@@ -3,10 +3,6 @@
 #include "UI.h"
 #include "Global_Data.hpp"
 
-Vector2 Enemy::get_dir() 
-{
-	return dir;
-}
 
 void Enemy::collide(Entity* entity) 
 {
@@ -19,6 +15,7 @@ void Enemy::die()
 	LevelLoader::getInstance().spawner.enemie_died();
 	UI::getInstance().add_score(enemy_score);
 }
+
 bool Enemy::is_screen_border(Vector2 pos)
 {
 	if (pos.x+hitbox.size.x <= 0) {
