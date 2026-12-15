@@ -2,7 +2,6 @@
 
 #include <string>
 #include <vector>
-#include <fstream>
 #include "Entity.hpp"
 
 struct Spawn{
@@ -41,12 +40,12 @@ private:
 
     int current_level;
 
-    std::vector<Spawn*> parser(std::ifstream file);
+    std::vector<Spawn*> parser(std::string path);
 
     std::vector<std::string> levels_path = {
-        "Level1",
-        "Level2",
-        "Boss"
+        "Level1.txt",
+        "Level2.txt",
+        "Boss.txt"
     };
 
 public:
