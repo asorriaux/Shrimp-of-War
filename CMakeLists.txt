@@ -25,6 +25,7 @@ add_executable(Shrimp-of-War
     "Shrimp of War/Shrimp of War/Global_Texture.hpp"
     "Shrimp of War/Shrimp of War/Hitbox.hpp"
     "Shrimp of War/Shrimp of War/Jellyfish.hpp"
+    "Shrimp of War/Shrimp of War/Jellyfisch.cpp"
     "Shrimp of War/Shrimp of War/Levelloader.cpp"
     "Shrimp of War/Shrimp of War/LevelLoader.h"
     "Shrimp of War/Shrimp of War/main.cpp"

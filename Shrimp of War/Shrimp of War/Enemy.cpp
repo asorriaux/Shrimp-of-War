@@ -23,7 +23,7 @@ bool Enemy::is_screen_border(Vector2 pos)
 		SDL_Log("Enemy OOB movint it back");
 
 		pos.x += Global_Data::getInstance().w_size.x;
-		return true;
+		return false;
 	}
 	return true;
 }
