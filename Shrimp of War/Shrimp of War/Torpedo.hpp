@@ -3,5 +3,5 @@
 
 class Torpedo : public Bullet
 {
-
+	void ready() override;
 };

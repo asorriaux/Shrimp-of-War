@@ -32,16 +32,3 @@ void Spaceship::update()
 	action();
 }
 
-void Spaceship::shoot() 
-{
-	Entity* new_entity;
-
-
-	new_entity = new Bullet;
-
-	new_entity->ready();
-
-	new_entity->Set_pos({ pos.x+hitbox.size.x+bullet_offset.x, pos.y+hitbox.size.y+bullet_offset.y });
-
-	Global_Data::getInstance().all_entity.push_back(new_entity);
-}

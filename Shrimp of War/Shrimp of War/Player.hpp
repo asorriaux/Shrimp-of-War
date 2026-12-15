@@ -14,7 +14,7 @@ public :
 
 	void die() override;
 
-	void shoot() override {}
+	void shoot() override;
 
 	bool is_screen_border(Vector2 pos) override;
 protected:
