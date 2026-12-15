@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(Shrimp-of-War 
     "Shrimp of War/Shrimp of War/Snapping_turtle.hpp"
+    "Shrimp of War/Shrimp of War/Snaping_turtle.cpp"
     "Shrimp of War/Shrimp of War/bullet.hpp"
     "Shrimp of War/Shrimp of War/bullet.cpp"
     "Shrimp of War/Shrimp of War/Enemy.hpp"
@@ -41,5 +42,11 @@ add_executable(Shrimp-of-War
     )
 
 target_link_libraries(Shrimp-of-War PRIVATE SDL3_image::SDL3_image SDL3::SDL3)
+
+set(SOURCE "${CMAKE_SOURCE_DIR}/assets")
+set(DEST "${CMAKE_BINARY_DIR}/assets")
+add_custom_target(link_target ALL COMMAND ${CMAKE_COMMAND} -E create_symlink ${SOURCE} ${DEST})
+message(${DEST})
+# add_custom_command(TARGET ShootThemUp POST_BUILD COMMAND ln -s ${SOURCE} ${DEST})
 
 set(CMAKE_CXX_FLAGS "-std=c++20")

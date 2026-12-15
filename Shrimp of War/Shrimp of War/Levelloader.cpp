@@ -160,6 +160,8 @@ void LevelLoader::first_level()
 {
     Global_Data::getInstance().player = *new Player;
 
+    Global_Data::getInstance().player.ready();
+
     Global_Data::getInstance().all_entity.clear();
 
     Global_Data::getInstance().all_entity.push_back(&Global_Data::getInstance().player);
