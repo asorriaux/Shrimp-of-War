@@ -8,7 +8,7 @@ public:
 
 	void move();
 
-	virtual void shoot() {}
+	virtual void shoot();
 
 	void take_damage(int damage) override;
 
