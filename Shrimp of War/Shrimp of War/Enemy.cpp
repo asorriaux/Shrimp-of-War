@@ -7,6 +7,7 @@
 void Enemy::collide(Entity* entity) 
 {
 	entity->take_damage(damage);
+	SDL_Log("Ouch... Remaning life : %i", hp);
 }
 
 void Enemy::die()
@@ -18,7 +19,9 @@ void Enemy::die()
 
 bool Enemy::is_screen_border(Vector2 pos)
 {
-	if (pos.x+hitbox.size.x <= 0) {
+	if (pos.x + hitbox.size.x <= 0) {
+		SDL_Log("Enemy OOB movint it back");
+
 		pos.x += Global_Data::getInstance().w_size.x;
 		return true;
 	}

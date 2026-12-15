@@ -11,8 +11,12 @@ Name The Shores
 # Turtle    |   time (float)    |   y (float)
 # Boss      |   time (float)    |   y (float)
 
-Pistol 2.5 8
-Pistol 2.5 4
+Turtle 2.5 400
+Pistol 2.5 300
+Jelly 2.5 10
 
-Jelly 5 2
+Pistol 10.5 100
+
+Turtle 11.5 600
+
 
