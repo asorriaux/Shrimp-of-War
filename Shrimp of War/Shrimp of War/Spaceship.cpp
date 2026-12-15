@@ -1,7 +1,6 @@
 #include "Spaceship.hpp"
 #include "Vector.hpp"
-#include "bullet.hpp"
-#include "Global_Data.hpp"
+#include <SDL3/SDL_log.h>
 
 void Spaceship::take_damage(int damage)
 {
@@ -18,7 +17,13 @@ void Spaceship::take_damage(int damage)
 
 void Spaceship::move(float delta_time)
 {	
-	Vector2 next_pos = pos + (speed * delta_time);
+	Vector2 next_pos = pos + (dir * speed * delta_time);
+	SDL_Log("Current Pos X : %f", pos.x);
+	SDL_Log("Current Pos Y : %f", pos.y);
+	SDL_Log("Current Dir X : %f", dir.x);
+	SDL_Log("Current Dir Y : %f", dir.y);
+	SDL_Log("New Pos X : %f", next_pos.x);
+	SDL_Log("New Pos Y : %f", next_pos.y);
 	if (is_screen_border(next_pos))
 	{
 		pos = next_pos;
@@ -27,8 +32,8 @@ void Spaceship::move(float delta_time)
 
 void Spaceship::update(float delta_time) 
 {
+	action(delta_time);
 	move(delta_time);
 	check_col();
-	action(delta_time);
 }
 

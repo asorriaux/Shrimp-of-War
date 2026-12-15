@@ -2,6 +2,7 @@
 #include "Global_Data.hpp"
 #include "UI.h"
 #include "Torpedo.hpp"
+#include "Vector.hpp"
 
 void Player::ready()
 {
@@ -20,10 +21,11 @@ void Player::shoot()
 {
     Entity* new_entity;
 
-
     new_entity = new Torpedo;
 
     new_entity->ready();
+
+    new_entity -> Set_dir({1, 0});
 
     new_entity->Set_pos({ pos.x + hitbox.size.x + bullet_offset.x, pos.y + hitbox.size.y + bullet_offset.y });
 
@@ -46,13 +48,13 @@ void Player::action(float delta_time)
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::quit;
                     break;
-                case SDL_SCANCODE_Z:
-                    dir = { 0,-1 };
+                case SDL_SCANCODE_W:
+                    dir = Vector2{ 0,-1 };
                     break;
                 case SDL_SCANCODE_S:
                     dir = { 0,1 };
                     break;
-                case SDL_SCANCODE_Q:
+                case SDL_SCANCODE_A:
                     dir = { -1,0 };
                     break;
                 case SDL_SCANCODE_D:

@@ -9,7 +9,7 @@ void GameLoop::playing_loop()
 {
     // Calculate delta time && Screen size
     unsigned int currentTime = SDL_GetTicks();
-    delta_time = lastTime - currentTime;
+    delta_time = (currentTime - lastTime) / 1000.0f;
     lastTime = currentTime;
 
     int w_size_x = 0;
@@ -19,7 +19,7 @@ void GameLoop::playing_loop()
 
     // Update
     Parallax::getInstance().update(delta_time);
-    LevelLoader::getInstance().spawner.update_spawner();
+    LevelLoader::getInstance().spawner.update_spawner(delta_time);
     std::vector<Entity*> temp_entity = Global_Data::getInstance().all_entity;
     for (Entity* entity : temp_entity)
     {
@@ -51,13 +51,15 @@ void GameLoop::menu_loop()
         {
             switch (event.key.scancode)
             {
-            case SDL_SCANCODE_SPACE:
-                LevelLoader::getInstance().first_level();
-                Global_Data::getInstance().current_state = Global_Data::playing;
-                break;
-            case SDL_SCANCODE_ESCAPE:
-                Global_Data::getInstance().current_state = Global_Data::quit;
-                break;
+                case SDL_SCANCODE_SPACE:
+                    LevelLoader::getInstance().first_level();
+                    Global_Data::getInstance().current_state = Global_Data::playing;
+                    break;
+                case SDL_SCANCODE_ESCAPE:
+                    Global_Data::getInstance().current_state = Global_Data::quit;
+                    break;
+                default:
+                    break;
             }
         }
     }

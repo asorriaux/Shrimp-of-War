@@ -15,9 +15,9 @@ private:
 
     void win_loop();
 
-    float delta_time;
+    float delta_time = 0;
 
-    unsigned int lastTime;
+    unsigned int lastTime = 0;
 
 public:
     static GameLoop& getInstance() {

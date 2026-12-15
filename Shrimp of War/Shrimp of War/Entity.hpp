@@ -38,8 +38,6 @@ public:
 	void Set_dir(Vector2 dir_);
 
 	Vector2 Get_pos();
-
-
 };
 
 bool operator ==(Entity a, Entity b);
