@@ -19,8 +19,9 @@ void GameLoop::playing_loop()
 
     // Update
     Parallax::getInstance().update(delta_time);
-    LevelLoader::getInstance().spawner.update_spawner(delta_time);
-    for (Entity* entity : Global_Data::getInstance().all_entity)
+    LevelLoader::getInstance().spawner.update_spawner();
+    std::vector<Entity*> temp_entity = Global_Data::getInstance().all_entity;
+    for (Entity* entity : temp_entity)
     {
         entity->update(delta_time);
     }

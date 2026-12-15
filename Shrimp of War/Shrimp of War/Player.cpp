@@ -1,6 +1,7 @@
 #include "Player.hpp"
 #include "Global_Data.hpp"
 #include "UI.h"
+#include "Torpedo.hpp"
 
 void Player::ready()
 {
@@ -15,32 +16,18 @@ void Player::ready()
     bullet_offset = Vector2{10,0};
 }
 
-
-Vector2 Player::get_dir()
+void Player::shoot()
 {
-    SDL_Event event;
-    
-    while (SDL_PollEvent(&event)) 
-    {
-        if (event.type == SDL_EVENT_KEY_DOWN) 
-        {
-            switch (event.key.scancode) 
-            {
-                case SDL_SCANCODE_Z:
-                    return { 0,-1 };
-                case SDL_SCANCODE_S:
-                    return { 0,1 };
-                case SDL_SCANCODE_Q:
-                    return { -1,0 };
-                case SDL_SCANCODE_D:
-                    return { 1,0 };
-                default:
-                    break;
-            }
-        }
-    }
+    Entity* new_entity;
 
-    return { 0,0 };
+
+    new_entity = new Torpedo;
+
+    new_entity->ready();
+
+    new_entity->Set_pos({ pos.x + hitbox.size.x + bullet_offset.x, pos.y + hitbox.size.y + bullet_offset.y });
+
+    Global_Data::getInstance().all_entity.push_back(new_entity);
 }
 
 void Player::action(float delta_time)
@@ -58,6 +45,18 @@ void Player::action(float delta_time)
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::quit;
+                    break;
+                case SDL_SCANCODE_Z:
+                    dir = { 0,-1 };
+                    break;
+                case SDL_SCANCODE_S:
+                    dir = { 0,1 };
+                    break;
+                case SDL_SCANCODE_Q:
+                    dir = { -1,0 };
+                    break;
+                case SDL_SCANCODE_D:
+                    dir = { 1,0 };
                     break;
                 default:
                     break;
