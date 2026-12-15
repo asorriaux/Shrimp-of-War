@@ -8,6 +8,7 @@ void Mantis_shrimp::ready()
 	hitbox.size = Vector2{ 50,50 };
 	hp = 10;
 	Set_image(Global_Texture::mantis_shrimp);
+	enemy_score = 1000;
 }
 
 void Mantis_shrimp::die()

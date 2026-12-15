@@ -7,4 +7,5 @@ void Snaping_turtle::ready()
 	hitbox.size = Vector2{ 50,50 };
 	hp = 1;
 	Set_image(Global_Texture::turtle);
+	enemy_score = 90;
 }

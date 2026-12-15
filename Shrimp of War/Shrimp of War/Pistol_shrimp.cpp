@@ -9,6 +9,7 @@ void Pistol_Shrimp::ready()
 	hitbox.size = Vector2{ 50,50 };
 	hp = 1;
 	Set_image(Global_Texture::pistol_shrimp);
+	enemy_score = 150;
 }
 
 void Pistol_Shrimp::shoot()
