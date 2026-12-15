@@ -13,5 +13,8 @@ void Jellyfish::action(float delta_time)
 {
 	cooldown += delta_time;
 	if (cooldown >= 1)
-		dir.y * -1;
+	{
+		dir.y = dir.y * -1.0f;
+		cooldown -= 1;
+	}
 }
