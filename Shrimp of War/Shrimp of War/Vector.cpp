@@ -1,4 +1,20 @@
 #include "Vector.hpp"
+#include <cmath>
+
+
+void Vector2::normalize()
+{
+    const float longueur = std::sqrt(x * x + y * y);
+
+    if (longueur == 0.0) {
+        x = 0;
+		y = 0;
+    } else {
+		x = x / longueur;
+		y = y / longueur;
+	}
+}
+
 
 Vector2 operator +(const Vector2 a, const Vector2 b)
 {
