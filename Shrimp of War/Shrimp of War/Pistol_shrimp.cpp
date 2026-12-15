@@ -20,7 +20,7 @@ void Pistol_Shrimp::shoot()
 
 	new_entity->ready();
 
-	new_entity->Set_dir({ 1, 0 });
+	new_entity->Set_dir({ -1, 0 });
 
 	new_entity->Set_pos({ pos.x + hitbox.size.x + bullet_offset.x, pos.y + hitbox.size.y + bullet_offset.y });
 
