@@ -34,11 +34,17 @@ void Player::shoot()
 
 void Player::action(float delta_time)
 {
-    SDL_Event event;
     dir = { 0,0 };
+    
     const bool* touches = SDL_GetKeyboardState(nullptr);
+
     dir.x = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
     dir.y = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
+
+    dir.normalize();
+
+    SDL_Event event;
+
     while (SDL_PollEvent(&event)) 
     {
         if (event.type == SDL_EVENT_KEY_DOWN) 
