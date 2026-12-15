@@ -155,13 +155,17 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Bubble.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="GameLoop.cpp" />
     <ClCompile Include="Global_Texture.cpp" />
+    <ClCompile Include="Jellyfisch.cpp" />
     <ClCompile Include="Levelloader.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Mantis_Shrimp.cpp" />
     <ClCompile Include="Parallax.cpp" />
+    <ClCompile Include="Pistol_shrimp.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Snaping_turtle.cpp" />
     <ClCompile Include="Spaceship.cpp" />
