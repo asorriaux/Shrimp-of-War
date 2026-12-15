@@ -1,6 +1,7 @@
 #include "Player.hpp"
 #include "Global_Data.hpp"
 #include "UI.h"
+#include "Torpedo.hpp"
 
 void Player::ready()
 {
@@ -13,6 +14,20 @@ void Player::ready()
     Set_image(Global_Texture::u_boat);
     cooldown = 0.5;
     bullet_offset = Vector2{10,0};
+}
+
+void Player::shoot()
+{
+    Entity* new_entity;
+
+
+    new_entity = new Torpedo;
+
+    new_entity->ready();
+
+    new_entity->Set_pos({ pos.x + hitbox.size.x + bullet_offset.x, pos.y + hitbox.size.y + bullet_offset.y });
+
+    Global_Data::getInstance().all_entity.push_back(new_entity);
 }
 
 void Player::action()
