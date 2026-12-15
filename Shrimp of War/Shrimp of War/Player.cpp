@@ -35,7 +35,10 @@ void Player::shoot()
 void Player::action(float delta_time)
 {
     SDL_Event event;
-
+    dir = { 0,0 };
+    const bool* touches = SDL_GetKeyboardState(nullptr);
+    dir.x = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+    dir.y = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
     while (SDL_PollEvent(&event)) 
     {
         if (event.type == SDL_EVENT_KEY_DOWN) 
@@ -47,18 +50,6 @@ void Player::action(float delta_time)
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::quit;
-                    break;
-                case SDL_SCANCODE_W:
-                    dir = Vector2{ 0,-1 };
-                    break;
-                case SDL_SCANCODE_S:
-                    dir = { 0,1 };
-                    break;
-                case SDL_SCANCODE_A:
-                    dir = { -1,0 };
-                    break;
-                case SDL_SCANCODE_D:
-                    dir = { 1,0 };
                     break;
                 default:
                     break;
