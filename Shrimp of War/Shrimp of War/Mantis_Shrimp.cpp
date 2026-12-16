@@ -7,6 +7,8 @@
 
 void Mantis_shrimp::ready()
 {
+	set_up_swarm(10);
+
 	dir = Vector2{ -1,0 };
 	speed = 10;
 	hitbox.size = Vector2{ 128,128 };
@@ -93,8 +95,8 @@ void Mantis_shrimp::draw()
 
     dst_rect.x = pos.x;
     dst_rect.y = pos.y;
-    dst_rect.w = 128.0f;
-    dst_rect.h = 128.0f;
+    dst_rect.w = 128.0f * 2;
+    dst_rect.h = 128.0f * 2;
     SDL_RenderTexture(Global_Data::getInstance().rendu, image, NULL, &dst_rect);
 
 	// Swarmers
@@ -115,8 +117,40 @@ void Mantis_shrimp::set_up_swarm(int shrimp_number)
 {
 	for (int i = 0; i < shrimp_number; i++)
 	{
-		swarmers_pos.push_back({(Global_Data::getInstance().w_size.y / shrimp_number) * i, (float)(rand() %(int)Global_Data::getInstance().w_size.y)});
+		swarmers_pos.push_back({(Global_Data::getInstance().w_size.x / shrimp_number) * i + Global_Data::getInstance().w_size.x, (float)(rand() %(int)Global_Data::getInstance().w_size.y)});
 	}
+}
+
+void Mantis_shrimp::shoot()
+{
+	Entity* new_entity;
+
+	new_entity = new Punch;
+
+	new_entity->ready();
+
+	new_entity->Set_dir(dir);
+
+	new_entity->Set_pos({ pos.x - bullet_offset.x - hitbox.size.x, pos.y });
+
+	Global_Data::getInstance().all_entity.push_back(new_entity);
+}
+
+void Mantis_shrimp::punch_phase(float delta_time)
+{
+	cooldown += delta_time;
+	if (cooldown >= 5)
+	{
+		look_at_player();
+		shoot();
+		cooldown -= 5;
+	}
+}
+
+void Mantis_shrimp::look_at_player()
+{
+	dir = Global_Data::getInstance().player.Get_pos() - pos;
+	dir.normalize();
 }
 
 void Mantis_shrimp::action(float delta_time)
@@ -128,8 +162,9 @@ void Mantis_shrimp::action(float delta_time)
 		{
 			punch_phase(delta_time);
 		}
+		else 
+		{
+			swarm_phase(delta_time);
+		}
 	}
-	else
-		set_up_swarm(10);
-		swarm_phase(delta_time);
 }
