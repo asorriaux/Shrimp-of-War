@@ -42,12 +42,6 @@ void Spawner::enemie_died()
     {
         LevelLoader::getInstance().next_level();
     }
-   /* kill_this_round += 1;
-    SDL_log("Spawning Entity at : %f", current_time);
-    if (kill_this_round >= enemies_this_round)
-    {
-        LevelLoader::getInstance().next_level();
-    }*/
 }
 
 void Spawner::set_new_pool(std::vector<Spawn*> new_pool)
@@ -55,8 +49,6 @@ void Spawner::set_new_pool(std::vector<Spawn*> new_pool)
     Entity_Pooling = new_pool;
 
     current_time = 0;
-
-    kill_this_round = new_pool.size();
 }
 
 // Simply genious
@@ -200,6 +192,8 @@ void LevelLoader::next_level()
 
 void LevelLoader::first_level()
 {
+    UI::getInstance().reset_score();
+
     Global_Data::getInstance().player = *new Player;
 
     Global_Data::getInstance().player.ready();

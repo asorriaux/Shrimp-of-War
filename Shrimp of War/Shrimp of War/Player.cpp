@@ -73,6 +73,7 @@ bool Player::is_screen_border(Vector2 pos)
 {
     return ((pos.x >= 0 && pos.x + hitbox.size.x <= Global_Data::getInstance().w_size.x) && (pos.y >= 0 && pos.y + hitbox.size.y <= Global_Data::getInstance().w_size.y));
 }
+
 void Player::take_damage(int damage)
 {
     if (damage <= 0)return;
