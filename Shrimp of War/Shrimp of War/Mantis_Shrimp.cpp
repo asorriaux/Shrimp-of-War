@@ -66,7 +66,7 @@ void Mantis_shrimp::swarm_phase(float delta_time)
 		} 
 		else 
 		{
-			swarmer_pos.x += swarmers_speed * delta_time;
+			swarmer_pos.x -= swarmers_speed * delta_time;
 		}
 
 		if	(
@@ -118,7 +118,7 @@ void Mantis_shrimp::set_up_swarm(int shrimp_number)
 {
 	for (int i = 0; i < shrimp_number; i++)
 	{
-		swarmers_pos.push_back({(Global_Data::getInstance().w_size.x / shrimp_number) * i, (float)(rand() %(int)Global_Data::getInstance().w_size.y)});
+		swarmers_pos.push_back({(Global_Data::getInstance().w_size.x / shrimp_number) * i + Global_Data::getInstance().w_size.x, (float)(rand() %(int)Global_Data::getInstance().w_size.y)});
 	}
 }
 
