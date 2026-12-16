@@ -13,6 +13,7 @@ void Mantis_shrimp::ready()
 	hp = 10;
 	Set_image(Global_Texture::mantis_shrimp);
 	enemy_score = 1000;
+	set_up_swarm(10);
 }
 
 void Mantis_shrimp::die()
@@ -93,8 +94,8 @@ void Mantis_shrimp::draw()
 
     dst_rect.x = pos.x;
     dst_rect.y = pos.y;
-    dst_rect.w = 128.0f;
-    dst_rect.h = 128.0f;
+    dst_rect.w = 2*128.0f;
+    dst_rect.h = 2*128.0f;
     SDL_RenderTexture(Global_Data::getInstance().rendu, image, NULL, &dst_rect);
 
 	// Swarmers
@@ -136,8 +137,8 @@ void Mantis_shrimp::action(float delta_time)
 		{
 			punch_phase(delta_time);
 		}
+		else
+			swarm_phase(delta_time);
 	}
-	else
-		set_up_swarm(10);
-		swarm_phase(delta_time);
+	
 }
