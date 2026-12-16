@@ -13,12 +13,12 @@ Name The Shores
 
 Jelly 2.5 100
 
-Turtle 8 400
+Turtle 8 300
 Turtle 12 200
 
 Pistol 20 300
 Pistol 24 150
-Pistol 30 450
+Pistol 30 350
 
 
 
