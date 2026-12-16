@@ -15,7 +15,7 @@ void GameLoop::playing_loop()
     int w_size_x = 0;
     int w_size_y = 0;
     SDL_GetWindowSize(Global_Data::getInstance().fenetre, &w_size_x, &w_size_y);
-    Global_Data::getInstance().w_size = {(float)w_size_x, (float)w_size_y};
+    Global_Data::getInstance().w_size = {(float)w_size_x/2, (float)w_size_y/2};
 
    SDL_Log("w_size = %f. %f", Global_Data::getInstance().w_size.x, Global_Data::getInstance().w_size.y);
 
