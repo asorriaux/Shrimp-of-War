@@ -20,12 +20,20 @@ void Pistol_Shrimp::shoot()
 
 	new_entity->ready();
 
-	new_entity->Set_dir({ -1, 0 });
+	new_entity->Set_dir(dir);
 
 	new_entity->Set_pos({ pos.x -bullet_offset.x-hitbox.size.x, pos.y });
 
 	Global_Data::getInstance().all_entity.push_back(new_entity);
 }
+
+
+void Pistol_Shrimp::look_at_player()
+{
+	dir = Global_Data::getInstance().player.Get_pos() - pos;
+	dir.normalize();
+}
+
 
 void Pistol_Shrimp::action(float delta_time)
 {
@@ -35,6 +43,7 @@ void Pistol_Shrimp::action(float delta_time)
 		cooldown += delta_time;
 		if (cooldown >= 2.3) 
 		{
+			look_at_player();
 			shoot();
 			cooldown -= 2.3;
 		}
