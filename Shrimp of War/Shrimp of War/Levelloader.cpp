@@ -66,10 +66,17 @@ std::string LevelLoader::get_name(std::string full_line){
     bool after_first_space = false;
 
     for (int i = 0; i < size(full_line); i++){
-        if (full_line[i] == ' '){
+        if (full_line[i] == ' ')
+        {
+            if (after_first_space) 
+            {
+                level_name += full_line[i];
+            }
+            
             after_first_space = true;
         }
-        else if (after_first_space) {
+        else if (after_first_space) 
+        {
             level_name += full_line[i];
         }
     }

@@ -17,6 +17,4 @@ public :
 	bool is_screen_border(Vector2 pos) override;
 
 	void take_damage(int damage) override;
-protected:
-
 };
