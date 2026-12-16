@@ -6,10 +6,9 @@
 
 
 class Entity{
-private:
+protected:
 	SDL_Texture* image;
 
-protected:
 	Vector2 pos;
 
 	Hitbox hitbox;
@@ -38,6 +37,8 @@ public:
 	void Set_dir(Vector2 dir_);
 
 	Vector2 Get_pos();
+
+	Hitbox Get_hitbox();
 };
 
 bool operator ==(Entity a, Entity b);

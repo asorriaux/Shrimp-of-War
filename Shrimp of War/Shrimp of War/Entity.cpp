@@ -1,12 +1,18 @@
 #include "Entity.hpp"
 #include "Global_Data.hpp"
 #include "Global_Texture.hpp"
+#include "Hitbox.hpp"
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 
 Vector2 Entity::Get_pos() 
 {
 	return pos;
+}
+
+Hitbox Entity::Get_hitbox() 
+{
+	return hitbox;
 }
 
 void Entity::Set_pos(Vector2 pos_)
