@@ -98,6 +98,8 @@ void Mantis_shrimp::draw()
     dst_rect.h = 2*128.0f;
     SDL_RenderTexture(Global_Data::getInstance().rendu, image, NULL, &dst_rect);
 
+	if (hp > 5) return;
+
 	// Swarmers
 
     dst_rect.w = 128.0f / 2;
@@ -116,7 +118,7 @@ void Mantis_shrimp::set_up_swarm(int shrimp_number)
 {
 	for (int i = 0; i < shrimp_number; i++)
 	{
-		swarmers_pos.push_back({(Global_Data::getInstance().w_size.y / shrimp_number) * i, (float)(rand() %(int)Global_Data::getInstance().w_size.y)});
+		swarmers_pos.push_back({(Global_Data::getInstance().w_size.x / shrimp_number) * i, (float)(rand() %(int)Global_Data::getInstance().w_size.y)});
 	}
 }
 
