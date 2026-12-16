@@ -37,12 +37,17 @@ void Spawner::update_spawner(float delta_time)
 
 void Spawner::enemie_died()
 {
-    kill_this_round += 1;
-
-    if (kill_this_round >= enemies_this_round)
+    enemies_this_round -= 1;
+    if (enemies_this_round==0)
     {
         LevelLoader::getInstance().next_level();
     }
+   /* kill_this_round += 1;
+    SDL_log("Spawning Entity at : %f", current_time);
+    if (kill_this_round >= enemies_this_round)
+    {
+        LevelLoader::getInstance().next_level();
+    }*/
 }
 
 void Spawner::set_new_pool(std::vector<Spawn*> new_pool)
@@ -82,7 +87,7 @@ std::string Get_word(std::string phrase, int position){
 std::vector<Spawn*> LevelLoader::parser(std::string path)
 {
     std::ifstream file = std::ifstream(path);
-
+    
     if(!file)
     {
         SDL_Log("Can't read File at : %s", path.c_str());
@@ -139,6 +144,7 @@ std::vector<Spawn*> LevelLoader::parser(std::string path)
             new_spawn -> entity = new_entity;
             new_spawn -> time = std::stof(Get_word(line, 2)) ;
             new_spawns.push_back(new_spawn);
+            spawner.enemies_this_round += 1;
         }
         
     }
@@ -152,6 +158,8 @@ void LevelLoader::next_level()
     Global_Data::getInstance().all_entity.clear();
 
     Global_Data::getInstance().all_entity.push_back(&Global_Data::getInstance().player);
+
+    //spawner.enemies_this_round = 0;
 
     current_level += 1;
 
@@ -175,6 +183,8 @@ void LevelLoader::first_level()
 
     Global_Data::getInstance().all_entity.push_back(&Global_Data::getInstance().player);
     
+    //spawner.enemies_this_round = 0;
+
     current_level = 0;
     
     spawner.set_new_pool(parser("assets/" + levels_path[current_level]));
