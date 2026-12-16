@@ -18,13 +18,11 @@ private :
     std::vector<Spawn*> Entity_Pooling;
 
     float current_time;
-
-    int kill_this_round = 0;
-
     
-
 public :
+
     int enemies_this_round = 0;
+
     void update_spawner(float);
 
     void enemie_died();
