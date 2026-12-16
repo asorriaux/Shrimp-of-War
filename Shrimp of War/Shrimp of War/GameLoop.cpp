@@ -17,7 +17,7 @@ void GameLoop::playing_loop()
     SDL_GetWindowSize(Global_Data::getInstance().fenetre, &w_size_x, &w_size_y);
     Global_Data::getInstance().w_size = {(float)w_size_x/2, (float)w_size_y/2};
 
-   SDL_Log("w_size = %f. %f", Global_Data::getInstance().w_size.x, Global_Data::getInstance().w_size.y);
+    //SDL_Log("w_size = %f. %f", Global_Data::getInstance().w_size.x, Global_Data::getInstance().w_size.y);
 
     // Update
     Parallax::getInstance().update(delta_time);
