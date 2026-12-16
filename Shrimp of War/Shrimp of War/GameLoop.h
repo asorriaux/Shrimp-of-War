@@ -9,6 +9,8 @@ private:
 
     void playing_loop();
 
+    void pause_loop();
+
     void menu_loop();
 
     void game_over_loop();

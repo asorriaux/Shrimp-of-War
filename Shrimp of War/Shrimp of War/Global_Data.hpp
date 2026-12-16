@@ -13,7 +13,7 @@ private:
     Global_Data() {}
 public:
 
-    enum GameState{playing, win_screen, game_over_screen, menu_screen, quit};
+    enum GameState{playing, paused, win_screen, game_over_screen, menu_screen, quit};
 
     static Global_Data& getInstance() {
         static Global_Data obj;

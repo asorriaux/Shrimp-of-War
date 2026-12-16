@@ -41,6 +41,37 @@ void GameLoop::playing_loop()
     SDL_RenderPresent(Global_Data::getInstance().rendu);  /* put it all on the screen! */
 }
 
+void GameLoop::pause_loop()
+{
+    // Update (Input)
+    SDL_Event event;
+    while (SDL_PollEvent(&event))
+    {
+        if (event.type == SDL_EVENT_KEY_DOWN)
+        {
+            switch (event.key.scancode)
+            {
+                case SDL_SCANCODE_SPACE:
+                    Global_Data::getInstance().current_state = Global_Data::playing;
+                    break;
+                case SDL_SCANCODE_ESCAPE:
+                    Global_Data::getInstance().current_state = Global_Data::menu_screen;
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+    //Draw()
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 128, 114, SDL_ALPHA_OPAQUE);
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, 300, 100, "Paused");
+
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 215, 0, SDL_ALPHA_OPAQUE);
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Space to continue");
+
+    SDL_RenderPresent(Global_Data::getInstance().rendu);
+}
+
 void GameLoop::menu_loop()
 {
     // Update (Input)
@@ -72,7 +103,7 @@ void GameLoop::menu_loop()
     SDL_RenderDebugText(Global_Data::getInstance().rendu, 300, 100, "Shrimp o' War");
 
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 215, 0, SDL_ALPHA_OPAQUE);
-    SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Play");
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Space to Play");
     SDL_RenderPresent(Global_Data::getInstance().rendu);
 }
 
@@ -80,39 +111,49 @@ void GameLoop::game_over_loop()
 {
     // Update (Input)
     SDL_Event event;
-    while (SDL_PollEvent(&event)) 
+    while (SDL_PollEvent(&event))
     {
-        if (event.type == SDL_EVENT_KEY_DOWN) 
+        if (event.type == SDL_EVENT_KEY_DOWN)
         {
-            switch (event.key.scancode) 
+            switch (event.key.scancode)
             {
                 case SDL_SCANCODE_SPACE:
+                    LevelLoader::getInstance().first_level();
                     Global_Data::getInstance().current_state = Global_Data::playing;
                     break;
                 case SDL_SCANCODE_ESCAPE:
-                    Global_Data::getInstance().current_state = Global_Data::quit;
+                    Global_Data::getInstance().current_state = Global_Data::menu_screen;
                     break;
                 default:
                     break;
             }
         }
     }
-    // Draw
+    //Draw()
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 0, 0, 0, SDL_ALPHA_OPAQUE);  
+    SDL_RenderClear(Global_Data::getInstance().rendu);  
+   
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 128, 114, SDL_ALPHA_OPAQUE);
+    SDL_SetRenderScale(Global_Data::getInstance().rendu, 2.0f, 2.0f);
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, 300, 100, "Game Over");
+
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 215, 0, SDL_ALPHA_OPAQUE);
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Space to Retry");
+    SDL_RenderPresent(Global_Data::getInstance().rendu);
 }
 
 void GameLoop::win_loop()
 {
     // Update (Input)
-    // Draw
     SDL_Event event;
-    while (SDL_PollEvent(&event)) 
+    while (SDL_PollEvent(&event))
     {
-        if (event.type == SDL_EVENT_KEY_DOWN) 
+        if (event.type == SDL_EVENT_KEY_DOWN)
         {
-            switch (event.key.scancode) 
+            switch (event.key.scancode)
             {
                 case SDL_SCANCODE_SPACE:
-                    Global_Data::getInstance().current_state = Global_Data::playing;
+                    Global_Data::getInstance().current_state = Global_Data::menu_screen;
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::quit;
@@ -122,6 +163,17 @@ void GameLoop::win_loop()
             }
         }
     }
+    //Draw()
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 0, 0, 0, SDL_ALPHA_OPAQUE);  
+    SDL_RenderClear(Global_Data::getInstance().rendu);  
+   
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 128, 114, SDL_ALPHA_OPAQUE);
+    SDL_SetRenderScale(Global_Data::getInstance().rendu, 2.0f, 2.0f);
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, 300, 100, "You win !!!");
+
+    SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 215, 0, SDL_ALPHA_OPAQUE);
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Space to go back to menu");
+    SDL_RenderPresent(Global_Data::getInstance().rendu);
 }
 
 void GameLoop::main_loop()
@@ -132,6 +184,9 @@ void GameLoop::main_loop()
         {
             case Global_Data::playing:
                 playing_loop();
+                break;
+            case Global_Data::paused:
+                pause_loop();
                 break;
             case Global_Data::menu_screen:
                 menu_loop();

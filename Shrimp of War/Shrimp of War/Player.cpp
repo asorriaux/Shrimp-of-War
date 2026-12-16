@@ -55,7 +55,7 @@ void Player::action(float delta_time)
                     shoot();
                     break;
                 case SDL_SCANCODE_ESCAPE:
-                    Global_Data::getInstance().current_state = Global_Data::quit;
+                    Global_Data::getInstance().current_state = Global_Data::paused;
                     break;
                 default:
                     break;
