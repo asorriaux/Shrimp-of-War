@@ -1,5 +1,5 @@
 #pragma once
-#include "Bullet.hpp"
+#include "bullet.hpp"
 
 class Punch : public Bullet
 {
