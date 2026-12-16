@@ -8,8 +8,8 @@ void Player::ready()
 {
     pos = Vector2 { 25,25 };
     dir = Vector2 { 0,0 };
-    speed = 10;
-    hitbox.size = Vector2{ 50,50 };
+    speed = 30;
+    hitbox.size = Vector2{ 128,128 };
     hp = 3;
     UI::getInstance().set_hp(hp);
     Set_image(Global_Texture::u_boat);
@@ -27,7 +27,7 @@ void Player::shoot()
 
     new_entity -> Set_dir({1, 0});
 
-    new_entity->Set_pos({ pos.x + hitbox.size.x + bullet_offset.x, pos.y + hitbox.size.y + bullet_offset.y });
+    new_entity->Set_pos({ (pos.x + hitbox.size.x +bullet_offset.x), (pos.y  ) });
 
     Global_Data::getInstance().all_entity.push_back(new_entity);
 }
@@ -72,4 +72,21 @@ void Player::die()
 bool Player::is_screen_border(Vector2 pos)
 {
     return ((pos.x >= 0 && pos.x + hitbox.size.x <= Global_Data::getInstance().w_size.x) && (pos.y >= 0 && pos.y + hitbox.size.y <= Global_Data::getInstance().w_size.y));
+}
+void Player::take_damage(int damage)
+{
+    if (damage <= 0)return;
+
+    hp -= damage;
+    UI::getInstance().set_hp(hp);
+
+    if (hp <= 0)
+    {
+        hp = 0;
+        UI::getInstance().set_hp(0);
+        die();
+        
+    }
+    else
+        SDL_Log("Ouch... Remaning life : %i", hp);
 }
