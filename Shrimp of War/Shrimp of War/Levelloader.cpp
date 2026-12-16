@@ -200,6 +200,8 @@ void LevelLoader::next_level()
 
 void LevelLoader::first_level()
 {
+    UI::getInstance().reset_score();
+
     Global_Data::getInstance().player = *new Player;
 
     Global_Data::getInstance().player.ready();
