@@ -7,7 +7,7 @@
 void Enemy::collide(Entity* entity) 
 {
 	entity->take_damage(damage);
-	SDL_Log("Ouch... Remaning life : %i", hp);
+	
 }
 
 void Enemy::die()
@@ -17,12 +17,13 @@ void Enemy::die()
 	UI::getInstance().add_score(enemy_score);
 }
 
-bool Enemy::is_screen_border(Vector2 pos)
+bool Enemy::is_screen_border(Vector2 next_pos)
 {
-	if (pos.x + hitbox.size.x <= 0) {
+	if (next_pos.x + hitbox.size.x <= 0) {
 		SDL_Log("Enemy OOB movint it back");
 
-		pos.x += Global_Data::getInstance().w_size.x;
+		Set_pos({pos.x +hitbox.size.x+ (Global_Data::getInstance().w_size.x/2), pos.y });
+		SDL_Log("new pos : %f",pos.x );
 		return false;
 	}
 	return true;
