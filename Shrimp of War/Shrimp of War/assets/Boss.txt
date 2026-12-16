@@ -1,0 +1,15 @@
+# Parallax | Seaside - Ocean - Abyss
+
+Parallax Abyss
+
+# Name | String
+
+Name The Trench
+
+# Pistol    |   time (float)    |   y (float)
+# Jelly     |   time (float)    |   y (float)
+# Turtle    |   time (float)    |   y (float)
+# Boss      |   time (float)    |   y (float)
+
+Boss 0 250
+

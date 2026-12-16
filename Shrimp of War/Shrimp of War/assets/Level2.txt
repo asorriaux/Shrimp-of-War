@@ -1,18 +1,23 @@
 # Parallax | Seaside - Ocean - Abyss
 
-Parallax Seaside
+Parallax Ocean
 
 # Name | String
 
-Name The Shores
+Name The Big Blue
 
 # Pistol    |   time (float)    |   y (float)
 # Jelly     |   time (float)    |   y (float)
 # Turtle    |   time (float)    |   y (float)
 # Boss      |   time (float)    |   y (float)
 
-Pistol 2.5 8
-Pistol 2.5 4
+Jelly 2.5 100
 
-Jelly 5 2
+Turtle 8 400
+Turtle 12 200
 
+Pistol 20 300
+
+Pistol 24 150
+
+Pistol 30 450
