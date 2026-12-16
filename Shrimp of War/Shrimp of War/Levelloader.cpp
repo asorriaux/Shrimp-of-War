@@ -60,6 +60,24 @@ void Spawner::set_new_pool(std::vector<Spawn*> new_pool)
 }
 
 // Simply genious
+std::string LevelLoader::get_name(std::string full_line){
+    std::string level_name;
+
+    bool after_first_space = false;
+
+    for (int i = 0; i < size(full_line); i++){
+        if (full_line[i] == ' '){
+            after_first_space = true;
+        }
+        else if (after_first_space) {
+            level_name += full_line[i];
+        }
+    }
+    
+    return level_name;
+}
+
+// Simply genious
 std::string Get_word(std::string phrase, int position){
     std::string word;
 
@@ -124,7 +142,7 @@ std::vector<Spawn*> LevelLoader::parser(std::string path)
         }
 
         else if (type == "Name"){
-            UI::getInstance().set_level_name(line);
+            UI::getInstance().set_level_name(get_name(line));
         }
 
         else if (type == "Pistol" || type == "Jelly" || type == "Turtle" || type == "Boss")

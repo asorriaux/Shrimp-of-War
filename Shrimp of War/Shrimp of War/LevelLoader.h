@@ -40,6 +40,8 @@ private:
 
     int current_level;
 
+    std::string get_name(std::string full_line);
+
     std::vector<Spawn*> parser(std::string path);
 
     std::vector<std::string> levels_path = {
