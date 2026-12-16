@@ -3,7 +3,7 @@
 void Bubble::ready()
 {
 	damage = 1;
-	speed = 15;
+	speed = 60;
 	Set_image(Global_Texture::bubbles);
-	hitbox.size = { 25 ,25 };
+	hitbox.size = { 128 ,128 };
 }
