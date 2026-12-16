@@ -13,6 +13,7 @@ public:
 
         torpilles,
         bubbles,
+        punch,
 
         pistol_shrimp,
         jelly,
@@ -42,7 +43,8 @@ private:
         {u_boat, "u_boat.png"}, 
 
         {torpilles, "torpilles.png"}, 
-        {bubbles, "bubbles.png"}, 
+        {bubbles, "bubbles.png"},
+        {punch, "punch.png"},
 
         {pistol_shrimp, "pistol_shrimp.png"}, 
         {jelly, "jelly.png"}, 

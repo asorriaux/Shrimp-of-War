@@ -37,6 +37,8 @@ add_executable(Shrimp-of-War
     "Shrimp of War/Shrimp of War/Pistol_shrimp.cpp"
     "Shrimp of War/Shrimp of War/Player.cpp"
     "Shrimp of War/Shrimp of War/Player.hpp"
+    "Shrimp of War/Shrimp of War/Punch.hpp"   
+    "Shrimp of War/Shrimp of War/Punch.cpp"
     "Shrimp of War/Shrimp of War/Spaceship.cpp"
     "Shrimp of War/Shrimp of War/Spaceship.hpp"
     "Shrimp of War/Shrimp of War/Torpedo.hpp"
