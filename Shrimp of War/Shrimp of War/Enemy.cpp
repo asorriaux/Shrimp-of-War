@@ -22,7 +22,7 @@ bool Enemy::is_screen_border(Vector2 next_pos)
 	if (next_pos.x + hitbox.size.x <= 0) {
 		SDL_Log("Enemy OOB movint it back");
 
-		Set_pos({pos.x +hitbox.size.x+ (Global_Data::getInstance().w_size.x/2), pos.y });
+		Set_pos({pos.x + hitbox.size.x + (Global_Data::getInstance().w_size.x), pos.y });
 		SDL_Log("new pos : %f",pos.x );
 		return false;
 	}

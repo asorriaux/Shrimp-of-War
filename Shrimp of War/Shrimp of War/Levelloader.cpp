@@ -156,7 +156,7 @@ std::vector<Spawn*> LevelLoader::parser(std::string path)
             else if (type == "Boss") new_entity = new Mantis_shrimp;
             else new_entity = new Pistol_Shrimp;
 
-            new_entity -> Set_pos({Global_Data::getInstance().w_size.y, std::stof(Get_word(line, 3))});
+            new_entity -> Set_pos({Global_Data::getInstance().w_size.x, std::stof(Get_word(line, 3))});
 
             new_spawn -> entity = new_entity;
             new_spawn -> time = std::stof(Get_word(line, 2)) ;

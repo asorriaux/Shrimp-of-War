@@ -21,6 +21,8 @@ private:
 
     unsigned int lastTime = 0;
 
+    void reset_delta_time();
+
 public:
     static GameLoop& getInstance() {
         static GameLoop obj;

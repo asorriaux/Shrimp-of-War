@@ -5,6 +5,11 @@
 #include "Parallax.h"
 #include <SDL3/SDL_events.h>
 
+void GameLoop::reset_delta_time()
+{
+    lastTime = SDL_GetTicks();
+}
+
 void GameLoop::playing_loop()
 {
     // Calculate delta time && Screen size
@@ -15,7 +20,7 @@ void GameLoop::playing_loop()
     int w_size_x = 0;
     int w_size_y = 0;
     SDL_GetWindowSize(Global_Data::getInstance().fenetre, &w_size_x, &w_size_y);
-    Global_Data::getInstance().w_size = {(float)w_size_x/2, (float)w_size_y/2};
+    Global_Data::getInstance().w_size = {(float)w_size_x / 2, (float)w_size_y / 2};
 
     //SDL_Log("w_size = %f. %f", Global_Data::getInstance().w_size.x, Global_Data::getInstance().w_size.y);
 
@@ -55,6 +60,7 @@ void GameLoop::pause_loop()
             {
                 case SDL_SCANCODE_SPACE:
                     Global_Data::getInstance().current_state = Global_Data::playing;
+                    reset_delta_time();
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::menu_screen;
@@ -87,6 +93,7 @@ void GameLoop::menu_loop()
                 case SDL_SCANCODE_SPACE:
                     LevelLoader::getInstance().first_level();
                     Global_Data::getInstance().current_state = Global_Data::playing;
+                    reset_delta_time();
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::quit;
@@ -122,6 +129,7 @@ void GameLoop::game_over_loop()
                 case SDL_SCANCODE_SPACE:
                     LevelLoader::getInstance().first_level();
                     Global_Data::getInstance().current_state = Global_Data::playing;
+                    reset_delta_time();
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::menu_screen;
