@@ -35,3 +35,19 @@ https://freepngimg.com/png/92009-torpedo
 swarm:
 
 https://image.ifremer.fr/data/00756/86789/
+
+
+Musique: 
+
+
+https://flowerheadmusic.itch.io/somewhat-good-underwater
+
+
+Documentation SDL:
+
+https://examples.libsdl.org/SDL3/
+
+
+
+
+
