@@ -110,7 +110,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>C:\Users\gcaule\Downloads\SDL3_image-devel-3.4.10-VC\SDL3_image-3.4.10\include;C:\Users\gcaule\Downloads\SDL3-devel-3.4.20-VC (2)\SDL3-3.4.20\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
@@ -136,7 +136,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>C:\Users\gcaule\Downloads\SDL3_image-devel-3.4.10-VC\SDL3_image-3.4.10\include;C:\Users\gcaule\Downloads\SDL3-devel-3.4.20-VC (2)\SDL3-3.4.20\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
@@ -155,7 +155,49 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Shrimp of War.cpp" />
+    <ClCompile Include="Bubble.cpp" />
+    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Entity.cpp" />
+    <ClCompile Include="GameLoop.cpp" />
+    <ClCompile Include="Global_Texture.cpp" />
+    <ClCompile Include="Jellyfisch.cpp" />
+    <ClCompile Include="Levelloader.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Mantis_Shrimp.cpp" />
+    <ClCompile Include="Music.cpp" />
+    <ClCompile Include="Parallax.cpp" />
+    <ClCompile Include="Pistol_shrimp.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="Punch.cpp" />
+    <ClCompile Include="Snaping_turtle.cpp" />
+    <ClCompile Include="Spaceship.cpp" />
+    <ClCompile Include="Torpedo.cpp" />
+    <ClCompile Include="UI.cpp" />
+    <ClCompile Include="Vector.cpp" />
+    <ClCompile Include="bullet.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Bubble.hpp" />
+    <ClInclude Include="Music.h" />
+    <ClInclude Include="Punch.hpp" />
+    <ClInclude Include="Snapping_turtle.hpp" />
+    <ClInclude Include="bullet.hpp" />
+    <ClInclude Include="Enemy.hpp" />
+    <ClInclude Include="Entity.hpp" />
+    <ClInclude Include="GameLoop.h" />
+    <ClInclude Include="Global_Data.hpp" />
+    <ClInclude Include="Global_Texture.hpp" />
+    <ClInclude Include="Hitbox.hpp" />
+    <ClInclude Include="Jellyfish.hpp" />
+    <ClInclude Include="LevelLoader.h" />
+    <ClInclude Include="Mantis_Shrimp.hpp" />
+    <ClInclude Include="Parallax.h" />
+    <ClInclude Include="Pistol_shrimp.hpp" />
+    <ClInclude Include="Player.hpp" />
+    <ClInclude Include="Spaceship.hpp" />
+    <ClInclude Include="Torpedo.hpp" />
+    <ClInclude Include="UI.h" />
+    <ClInclude Include="Vector.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,0 +1,25 @@
+# Parallax | Seaside - Ocean - Abyss
+
+Parallax Seaside
+
+# Name | String
+
+Name The Shores
+
+# Pistol    |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+# Jelly     |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+# Turtle    |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+# Boss      |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+
+
+Jelly 2.5 60
+
+Turtle 8 30
+Turtle 12 20
+
+Pistol 20 30
+Pistol 24 15
+Pistol 30 30
+
+
+

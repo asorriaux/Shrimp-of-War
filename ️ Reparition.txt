@@ -1,0 +1,26 @@
+🅰️ = Arn,aud
+🅱️ = Gab
+
+✅ Enemy OOB; 
+✅ Die() enemies; 🅱️
+✅ -> Switch level; 🅱️
+✅ Pause Menu; 🅰️
+✅ Menues; 🅰️
+
+✅ Dégat Player; 🅱️
+
+✅ Le Nom; 🅰️
+
+✅ Tir du pistol shrimp; 🅱️
+✅ Code du boss; 🅰️🅱️
+✅ -> Gestion phases 🅰️
+✅ -> Première phase 🅱️
+✅ -> -> Arrivé du boss / Tire bullet 🅱️
+✅ -> -> Punch Bullet 🅱️
+✅ -> Deuxième phase 🅰️
+✅ -> -> Gestion de la swarm 🅰️
+
+✅ Images; 🅰️🅱️
+✅ -> Hitbox; 🅱️
+✅ Parallax; 🅰️
+✅ -> 2 image par niv;

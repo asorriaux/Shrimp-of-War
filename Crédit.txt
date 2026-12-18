@@ -1,0 +1,53 @@
+Source image:
+
+mantis shrimp (BOSS): 
+
+https://www.reddit.com/r/NatureIsFuckingLit/comments/7133pl/mantis_shrimp/
+
+pistol shrimp: 
+
+https://en.wikipedia.org/wiki/Alpheidae#/media/File:Synalpheus_pinkfloydi_(full_res)_by_Arthur_Anker.jpg
+
+u-boat (Player):
+
+https://freepngimg.com/png/58205-submarine
+
+jellyfish: 
+
+https://animalia.bio/fr/cotylorhiza-tuberculata
+
+alligator snapping turtle:
+
+https://www.dreamstime.com/alligator-snapping-turtle-macrochelys-temminckii-image246112811
+
+bubble:
+
+https://freepngimg.com/png/150215-soap-bubble
+
+punch:
+
+https://openclipart.org/detail/317095/boxing-glove
+
+torpedo:
+
+https://freepngimg.com/png/92009-torpedo
+
+swarm:
+
+https://image.ifremer.fr/data/00756/86789/
+
+
+Musique: 
+
+
+https://flowerheadmusic.itch.io/somewhat-good-underwater
+
+
+Documentation SDL:
+
+https://examples.libsdl.org/SDL3/
+
+
+
+
+

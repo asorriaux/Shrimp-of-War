@@ -1,0 +1,15 @@
+# Parallax | Seaside - Ocean - Abyss
+
+Parallax Abyss
+
+# Name | String
+
+Name The Trench
+
+# Pistol    |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+# Jelly     |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+# Turtle    |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+# Boss      |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+
+Boss 0 1
+
