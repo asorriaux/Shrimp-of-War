@@ -59,10 +59,8 @@ void Parallax::set_theme(Theme theme)
 void Parallax::update(float delta_time)
 {
     // get W size
-    int w_size_x = 0;
-    int w_size_y = 0;
-
-    SDL_GetWindowSize(Global_Data::getInstance().fenetre, &w_size_x, &w_size_y);
+    int w_size_x = Global_Data::getInstance().w_size.x * 2;
+    int w_size_y = Global_Data::getInstance().w_size.y;
 
     for (Plan& plan : plans)
     {
@@ -94,16 +92,16 @@ void Parallax::draw()
            /* top left */
         dst_rect.x = plan.pos.x;
         dst_rect.y = plan.pos.y;
-        dst_rect.w = Global_Data::getInstance().w_size.x;
+        dst_rect.w = Global_Data::getInstance().w_size.x * 2;
         dst_rect.h = Global_Data::getInstance().w_size.y;
         
         
             //SDL_Log("Image not working, ptr is : %s", image);
         
         SDL_RenderTexture(Global_Data::getInstance().rendu, plan.image, NULL, &dst_rect);
-        dst_rect.x = plan.pos.x+ Global_Data::getInstance().w_size.x;
+        dst_rect.x = plan.pos.x+ Global_Data::getInstance().w_size.x * 2;
         dst_rect.y = plan.pos.y;
-        dst_rect.w = Global_Data::getInstance().w_size.x;
+        dst_rect.w = Global_Data::getInstance().w_size.x * 2;
         dst_rect.h = Global_Data::getInstance().w_size.y;
 
 
