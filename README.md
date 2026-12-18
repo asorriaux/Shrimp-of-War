@@ -33,3 +33,4 @@ Code Architecture : **Arnaud Sorriaux**
 Entity hierarchie and classes : **Gabriel Caule**
 Singletons : **Arnaud Sorriaux**
 Gameplay, Visuals, Brainstorm, Bug Fix, Git... ext : **Both of us**
+ 
