@@ -6,12 +6,11 @@ Parallax Seaside
 
 Name The Shores
 
-# Pistol    |   time (float)    |   y (float)
-# Jelly     |   time (float)    |   y (float)
-# Turtle    |   time (float)    |   y (float)
-# Boss      |   time (float)    |   y (float)
+# Pistol    |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+# Jelly     |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+# Turtle    |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
+# Boss      |   time in second to when do the enemy will spawn (float)    |   % of the screen where the enemy will spawn
 
-#Boss 0 200
 
 Jelly 2.5 60
 
