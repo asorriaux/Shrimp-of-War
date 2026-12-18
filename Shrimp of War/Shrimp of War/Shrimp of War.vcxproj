@@ -164,6 +164,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClCompile Include="Levelloader.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Mantis_Shrimp.cpp" />
+    <ClCompile Include="Music.cpp" />
     <ClCompile Include="Parallax.cpp" />
     <ClCompile Include="Pistol_shrimp.cpp" />
     <ClCompile Include="Player.cpp" />
@@ -177,6 +178,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bubble.hpp" />
+    <ClInclude Include="Music.h" />
     <ClInclude Include="Punch.hpp" />
     <ClInclude Include="Snapping_turtle.hpp" />
     <ClInclude Include="bullet.hpp" />

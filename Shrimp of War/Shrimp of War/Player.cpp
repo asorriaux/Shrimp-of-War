@@ -9,7 +9,7 @@ void Player::ready()
     pos = Vector2 { 25,25 };
     dir = Vector2 { 0,0 };
     speed = 60;
-    hitbox.size = Vector2{ 128,128 };
+    hitbox.size = Vector2{ 80,80 };
     hp = 3;
     UI::getInstance().set_hp(hp);
     Set_image(Global_Texture::u_boat);
