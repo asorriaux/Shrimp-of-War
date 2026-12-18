@@ -7,5 +7,5 @@ void Torpedo::ready()
 	damage = 1;
 	speed = 40;
 	Set_image(Global_Texture::torpilles);
-	hitbox.size = { 128 ,128 };
+	hitbox.size = { 600 ,220 };
 }

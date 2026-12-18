@@ -37,7 +37,7 @@ void Pistol_Shrimp::look_at_player()
 
 void Pistol_Shrimp::action(float delta_time)
 {
-	if (pos.x <= Global_Data::getInstance().w_size.x / 3)
+	if (pos.x <= (Global_Data::getInstance().w_size.x / 3)*2)
 	{
 		speed = 0;
 		cooldown += delta_time;
