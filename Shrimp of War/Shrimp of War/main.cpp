@@ -1,4 +1,5 @@
 #include "GameLoop.h"
+#include "Music.h"
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 #include "Global_Data.hpp"
@@ -9,6 +10,10 @@ const int w_size_y = 720;
 
 void Setup_SDL()
 {
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)) 
+    {
+        SDL_Log("Couldn't initialize SDL: %s", SDL_GetError());
+    }
 
     SDL_CreateWindowAndRenderer("Shrimp o' War", w_size_x, w_size_y, 0, &Global_Data::getInstance().fenetre, &Global_Data::getInstance().rendu);
     
@@ -20,6 +25,9 @@ void Setup_SDL()
     //SDL_Log("w_size = %f. %f", Global_Data::getInstance().w_size.x, Global_Data::getInstance().w_size.y);
 
     Global_Texture::getInstance().Load_Texture();
+
+    // Music and audio Stream
+    Music::getInstance().setup();
 }
 
 void Close_SDL()

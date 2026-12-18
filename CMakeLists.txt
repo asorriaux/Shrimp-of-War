@@ -47,6 +47,8 @@ add_executable(Shrimp-of-War
     "Shrimp of War/Shrimp of War/UI.cpp"
     "Shrimp of War/Shrimp of War/Vector.cpp"
     "Shrimp of War/Shrimp of War/Vector.hpp"
+    "Shrimp of War/Shrimp of War/Music.h"
+    "Shrimp of War/Shrimp of War/Music.cpp"
     )
 
 target_link_libraries(Shrimp-of-War PRIVATE SDL3_image::SDL3_image SDL3::SDL3)
