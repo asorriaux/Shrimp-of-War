@@ -8,7 +8,7 @@ void Player::ready()
 {
     pos = Vector2 { 25,25 };
     dir = Vector2 { 0,0 };
-    speed = 30;
+    speed = 60;
     hitbox.size = Vector2{ 128,128 };
     hp = 3;
     UI::getInstance().set_hp(hp);
@@ -27,7 +27,7 @@ void Player::shoot()
 
     new_entity -> Set_dir({1, 0});
 
-    new_entity->Set_pos({ (pos.x + hitbox.size.x +bullet_offset.x), (pos.y  ) });
+    new_entity->Set_pos({ (pos.x + hitbox.size.x +bullet_offset.x), (pos.y+hitbox.size.y/2 ) });
 
     Global_Data::getInstance().all_entity.push_back(new_entity);
 }

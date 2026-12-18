@@ -21,6 +21,10 @@ public:
 
         mantis_shrimp,
         shrimp_swarm,
+        shores,
+        ocean,
+        abyss,
+        rock,
     };
 
     static Global_Texture& getInstance() {
@@ -52,5 +56,9 @@ private:
 
         {mantis_shrimp, "mantis_shrimp.png"}, 
         {shrimp_swarm, "shrimp_swarm.png"}, 
+        {shores,"Shores.png"},
+        {ocean,"Ocean.png"},
+        {abyss,"Abyss.png"},
+        {rock,"Rock.png"},
     };
 };

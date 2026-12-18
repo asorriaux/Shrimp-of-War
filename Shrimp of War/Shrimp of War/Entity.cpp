@@ -38,8 +38,8 @@ void Entity::draw()
     /* top left */
     dst_rect.x = pos.x;
     dst_rect.y = pos.y;
-    dst_rect.w = 128.0f;
-    dst_rect.h = 128.0f;
+    dst_rect.w = hitbox.size.x;
+    dst_rect.h = hitbox.size.y;
 	if (!image)
 	{
 		//SDL_Log("Image not working, ptr is : %s", image);

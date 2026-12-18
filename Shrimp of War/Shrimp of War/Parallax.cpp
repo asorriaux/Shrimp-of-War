@@ -13,21 +13,43 @@ void Parallax::set_theme(Theme theme)
     {
         case Seaside:
         {
-            // Test creation Plan
-            Plan test;
-            test.image = Global_Texture::getInstance().Get_texture(Global_Texture::bubbles);
-            test.Offset = {0, 1};
-            test.pos = {0, 0};
-            plans.push_back(test);
+            Plan shores;
+            shores.image = Global_Texture::getInstance().Get_texture(Global_Texture::shores);
+            shores.Offset = {0, -1};
+            shores.pos = {0, 0};
+            plans.push_back(shores);
+            Plan rock;
+            rock.image = Global_Texture::getInstance().Get_texture(Global_Texture::rock);
+            rock.Offset = { 0, -5 };
+            rock.pos = { 0, 0 };
+            plans.push_back(rock);
             break;
         }
         case Ocean:
         {
-            break;
+            Plan ocean;
+            ocean.image = Global_Texture::getInstance().Get_texture(Global_Texture::ocean);
+            ocean.Offset = { 0, -1 };
+            ocean.pos = { 0, 0 };
+            plans.push_back(ocean);
+            Plan rock;
+            rock.image = Global_Texture::getInstance().Get_texture(Global_Texture::rock);
+            rock.Offset = { 0, -1 };
+            rock.pos = { 0, 0 };
+            plans.push_back(rock);
         }
         case Abyss:
         {
-            break;
+            Plan abyss;
+            abyss.image = Global_Texture::getInstance().Get_texture(Global_Texture::abyss);
+            abyss.Offset = { 0, -1 };
+            abyss.pos = { 0, 0 };
+            plans.push_back(abyss);
+            Plan rock;
+            rock.image = Global_Texture::getInstance().Get_texture(Global_Texture::rock);
+            rock.Offset = { 0, -1 };
+            rock.pos = { 0, 0 };
+            plans.push_back(rock);
         }
     }
 }
