@@ -37,6 +37,7 @@ void Parallax::set_theme(Theme theme)
             rock.Offset = { -10, 0 };
             rock.pos = { 0, 0 };
             plans.push_back(rock);
+            break;
         }
         case Abyss:
         {
@@ -50,6 +51,7 @@ void Parallax::set_theme(Theme theme)
             rock.Offset = { -10, 0 };
             rock.pos = { 0, 0 };
             plans.push_back(rock);
+            break;
         }
     }
 }
@@ -99,5 +101,15 @@ void Parallax::draw()
             //SDL_Log("Image not working, ptr is : %s", image);
         
         SDL_RenderTexture(Global_Data::getInstance().rendu, plan.image, NULL, &dst_rect);
+        dst_rect.x = plan.pos.x+ Global_Data::getInstance().w_size.x;
+        dst_rect.y = plan.pos.y;
+        dst_rect.w = Global_Data::getInstance().w_size.x;
+        dst_rect.h = Global_Data::getInstance().w_size.y;
+
+
+        //SDL_Log("Image not working, ptr is : %s", image);
+
+        SDL_RenderTexture(Global_Data::getInstance().rendu, plan.image, NULL, &dst_rect);
     }
+
 }

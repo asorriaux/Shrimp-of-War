@@ -10,12 +10,13 @@ void Jellyfish::ready()
 	Set_image(Global_Texture::jelly);
 	enemy_score = 200;
 }
+
 void Jellyfish::action(float delta_time)
 {
 	cooldown += delta_time;
-	if (cooldown >= 3)
+	if (cooldown >= 1)
 	{
 		dir.y = dir.y * -1.0f;
-		cooldown -= 3;
+		cooldown -= 1;
 	}
 }
