@@ -4,7 +4,7 @@ A Game made by : **Arnaud Sorriaux** and **Gabriel Caule**
 
 Run the **.exe** in 
 
-To **move** in the game you have to use the **directional arrow**
+To **move** in the game you have to use the **directional arrow** /n
 And **shoot** with the **space button**
 Use **escape** to **quit** and **pause** the game
 
