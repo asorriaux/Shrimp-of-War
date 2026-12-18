@@ -9,7 +9,7 @@ void Mantis_shrimp::ready()
 {
 	dir = Vector2{ -1,0 };
 	speed = 10;
-	hitbox.size = Vector2{ 128,128 };
+	hitbox.size = Vector2{ 156,156 };
 	hp = 10;
 	Set_image(Global_Texture::mantis_shrimp);
 	enemy_score = 1000;

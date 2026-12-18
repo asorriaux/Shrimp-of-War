@@ -11,5 +11,5 @@ Name The Trench
 # Turtle    |   time (float)    |   y (float)
 # Boss      |   time (float)    |   y (float)
 
-Boss 0 250
+Boss 0 50
 

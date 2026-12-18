@@ -11,13 +11,13 @@ Name The Big Blue
 # Turtle    |   time (float)    |   y (float)
 # Boss      |   time (float)    |   y (float)
 
-Jelly 2.5 100
+Jelly 2.5 10
 
-Turtle 8 300
-Turtle 12 200
+Turtle 8 30
+Turtle 12 20
 
-Pistol 20 300
+Pistol 20 30
 
-Pistol 24 150
+Pistol 24 15
 
-Pistol 30 350
+Pistol 30 35

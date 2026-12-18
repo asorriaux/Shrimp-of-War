@@ -17,6 +17,11 @@ void Bullet::move(float delta_time)
 	{
 		die();
 	}
+
+}
+void Bullet::take_damage(int damage)
+{
+	die();
 }
 
 void Bullet::collide(Entity* entity) 

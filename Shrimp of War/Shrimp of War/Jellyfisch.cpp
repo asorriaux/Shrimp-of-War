@@ -5,7 +5,7 @@ void Jellyfish::ready()
 	dir = Vector2{ -1,1 };
 	Set_dir({ -1,1 });
 	speed = 60;
-	hitbox.size = Vector2{ 128,128 };
+	hitbox.size = Vector2{ 80,80 };
 	hp = 1;
 	Set_image(Global_Texture::jelly);
 	enemy_score = 200;
