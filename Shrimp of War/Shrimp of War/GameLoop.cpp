@@ -2,6 +2,7 @@
 #include "Global_Data.hpp"
 #include "LevelLoader.h"
 #include "UI.h"
+#include "Music.h"
 #include "Parallax.h"
 #include <SDL3/SDL_events.h>
 
@@ -211,6 +212,8 @@ void GameLoop::main_loop()
                 return;
         }
     }
+
+    Music::getInstance().update();
 
     SDL_Delay(8);
 }
