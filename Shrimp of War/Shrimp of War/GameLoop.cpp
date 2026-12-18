@@ -73,10 +73,10 @@ void GameLoop::pause_loop()
     }
     //Draw()
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 128, 114, SDL_ALPHA_OPAQUE);
-    SDL_RenderDebugText(Global_Data::getInstance().rendu, 300, 100, "Paused");
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, Global_Data::getInstance().w_size.x / 2-10, Global_Data::getInstance().w_size.y / 2-15, "Paused");
 
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 215, 0, SDL_ALPHA_OPAQUE);
-    SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Space to continue");
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, Global_Data::getInstance().w_size.x/2-50, Global_Data::getInstance().w_size.y / 2, "Space to continue");
 
     SDL_RenderPresent(Global_Data::getInstance().rendu);
 }
@@ -110,10 +110,10 @@ void GameLoop::menu_loop()
    
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 128, 114, SDL_ALPHA_OPAQUE);
     SDL_SetRenderScale(Global_Data::getInstance().rendu, 2.0f, 2.0f);
-    SDL_RenderDebugText(Global_Data::getInstance().rendu, 300, 100, "Shrimp o' War");
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, Global_Data::getInstance().w_size.x / 2-50 , Global_Data::getInstance().w_size.y / 2 - 20, "Shrimp o' War");
 
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 215, 0, SDL_ALPHA_OPAQUE);
-    SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Space to Play");
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, Global_Data::getInstance().w_size.x / 2 - 50, Global_Data::getInstance().w_size.y / 2, "Space to Play");
     SDL_RenderPresent(Global_Data::getInstance().rendu);
 }
 
@@ -146,10 +146,10 @@ void GameLoop::game_over_loop()
    
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 128, 114, SDL_ALPHA_OPAQUE);
     SDL_SetRenderScale(Global_Data::getInstance().rendu, 2.0f, 2.0f);
-    SDL_RenderDebugText(Global_Data::getInstance().rendu, 300, 100, "Game Over");
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, Global_Data::getInstance().w_size.x / 2 - 50, Global_Data::getInstance().w_size.y / 2 - 20, "Game Over");
 
     SDL_SetRenderDrawColor(Global_Data::getInstance().rendu, 255, 215, 0, SDL_ALPHA_OPAQUE);
-    SDL_RenderDebugText(Global_Data::getInstance().rendu, 330, 125, "Space to Retry");
+    SDL_RenderDebugText(Global_Data::getInstance().rendu, Global_Data::getInstance().w_size.x / 2 - 30, Global_Data::getInstance().w_size.y / 2 , "Space to Retry");
     SDL_RenderPresent(Global_Data::getInstance().rendu);
 }
 
