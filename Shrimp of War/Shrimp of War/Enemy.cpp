@@ -29,7 +29,7 @@ bool Enemy::is_screen_border(Vector2 next_pos)
 	{
 		pos.y = 0;
 	}
-	if (pos.y + hitbox.size.y <= Global_Data::getInstance().w_size.y)
+	if (pos.y + hitbox.size.y < Global_Data::getInstance().w_size.y)
 	{
 		pos.y = Global_Data::getInstance().w_size.y - hitbox.size.y;
 	}

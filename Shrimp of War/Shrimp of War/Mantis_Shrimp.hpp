@@ -9,7 +9,7 @@ class Mantis_shrimp : public Enemy
 protected:
 	std::vector<Vector2> swarmers_pos;
 
-	float swarmers_speed = 50;
+	float swarmers_speed = 100;
 
 	Vector2 swarmers_hitbox = {64, 64};
 

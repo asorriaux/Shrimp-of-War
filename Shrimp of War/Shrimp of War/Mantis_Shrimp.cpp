@@ -13,7 +13,7 @@ void Mantis_shrimp::ready()
 	hp = 10;
 	Set_image(Global_Texture::mantis_shrimp);
 	enemy_score = 1000;
-	set_up_swarm(10);
+	set_up_swarm(5);
 }
 
 void Mantis_shrimp::die()
@@ -35,7 +35,7 @@ void Mantis_shrimp::shoot()
 
 	new_entity->Set_dir(dir);
 
-	new_entity->Set_pos({ pos.x - bullet_offset.x - hitbox.size.x, pos.y });
+	new_entity->Set_pos({ pos.x - bullet_offset.x - hitbox.size.x, pos.y+hitbox.size.y/2});
 
 	Global_Data::getInstance().all_entity.push_back(new_entity);
 }
@@ -132,7 +132,7 @@ void Mantis_shrimp::look_at_player()
 
 void Mantis_shrimp::action(float delta_time)
 {
-	if (pos.x <= (Global_Data::getInstance().w_size.x / 4)*3)
+	if (pos.x <= (Global_Data::getInstance().w_size.x / 4) * 3)
 	{
 		speed = 0;
 		if (hp > 5)
@@ -142,5 +142,6 @@ void Mantis_shrimp::action(float delta_time)
 		else
 			swarm_phase(delta_time);
 	}
-	
+	else
+		hp = 10;
 }

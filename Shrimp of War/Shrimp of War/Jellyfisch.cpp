@@ -6,7 +6,7 @@ void Jellyfish::ready()
 	Set_dir({ -1,1 });
 	speed = 60;
 	hitbox.size = Vector2{ 80,80 };
-	hp = 1;
+	hp = 2;
 	Set_image(Global_Texture::jelly);
 	enemy_score = 200;
 }
@@ -14,9 +14,9 @@ void Jellyfish::ready()
 void Jellyfish::action(float delta_time)
 {
 	cooldown += delta_time;
-	if (cooldown >= 1)
+	if (cooldown >= 2)
 	{
 		dir.y = dir.y * -1.0f;
-		cooldown -= 1;
+		cooldown -= 2;
 	}
 }

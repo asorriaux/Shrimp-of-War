@@ -8,7 +8,7 @@ void Player::ready()
 {
     pos = Vector2 { 25,25 };
     dir = Vector2 { 0,0 };
-    speed = 60;
+    speed = 80;
     hitbox.size = Vector2{ 100,60 };
     hp = 3;
     UI::getInstance().set_hp(hp);
@@ -44,7 +44,7 @@ void Player::action(float delta_time)
     dir.normalize();
 
     SDL_Event event;
-
+    cooldown += delta_time;
     while (SDL_PollEvent(&event)) 
     {
         if (event.type == SDL_EVENT_KEY_DOWN) 
@@ -52,7 +52,12 @@ void Player::action(float delta_time)
             switch (event.key.scancode) 
             {
                 case SDL_SCANCODE_SPACE:
-                    shoot();
+                    if (cooldown >= 1.3)
+                    {
+                        
+                        shoot();
+                        cooldown -= 1.3;
+                    };
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     Global_Data::getInstance().current_state = Global_Data::paused;
