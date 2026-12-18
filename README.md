@@ -2,7 +2,7 @@ A Game made by : **Arnaud Sorriaux** and **Gabriel Caule**
 
 ## How to play
 
-Run the **.exe** in 
+Run the **.exe** in the **Release** folder
 
 To **move** in the game you have to use the **directional arrow** <br />
 And **shoot** with the **space button** <br />
